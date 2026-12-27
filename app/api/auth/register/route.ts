@@ -13,6 +13,7 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (process.env.PUBLIC_REGISTRATION_ENABLED !== "true") return jsonError("Регистрация временно закрыта.", 503);
   if (!isSameOrigin(request)) return jsonError("Недопустимый источник запроса.", 403);
   let body: unknown;
   try { body = await request.json(); } catch { return jsonError("Некорректный JSON."); }
@@ -39,6 +40,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ user }, { status: 201 });
   } catch (error) {
     await client.query("ROLLBACK").catch(() => undefined);
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "23505") return jsonError("Аккаунт с таким email уже существует.", 409);
     console.error("Registration failed", error);
     return jsonError("Не удалось создать аккаунт. Попробуйте позже.", 500);
   } finally {
