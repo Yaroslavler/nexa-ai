@@ -21,7 +21,7 @@ try {
     name text PRIMARY KEY,
     applied_at timestamptz NOT NULL DEFAULT now()
   )`);
-  const files = (await readdir(migrationDir)).filter((name) => /^\\d+_[a-z0-9_]+\\.sql$/.test(name)).sort();
+  const files = (await readdir(migrationDir)).filter((name) => /^\d+_[a-z0-9_]+\.sql$/.test(name)).sort();
   for (const name of files) {
     const exists = await pool.query("SELECT 1 FROM schema_migrations WHERE name = $1", [name]);
     if (exists.rowCount) {
