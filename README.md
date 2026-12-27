@@ -25,8 +25,7 @@ Open http://localhost:3000. The sign-in and registration screen is at `/login`.
 Start the local services with `docker compose up -d db redis`, then apply migrations in order:
 
 ```bash
-psql "$DATABASE_URL" -f db/migrations/0001_initial.sql
-psql "$DATABASE_URL" -f db/migrations/0002_auth_password.sql
+npm run db:migrate
 ```
 
 Set `DATABASE_URL` in `.env.local` to match your local PostgreSQL service. The API routes for registration, login, logout, current user and projects require these migrations. Do not apply these development defaults to production.
