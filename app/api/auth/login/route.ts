@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return jsonError("Неверный email или пароль.", 401);
   try {
     const result = await getPool().query(
-      "SELECT id, email, display_name, password_hash FROM users WHERE lower(email) = $1 AND status = 'active' AND deleted_at IS NULL LIMIT 1",
+      "SELECT id, email, display_name, password_hash FROM users WHERE lower(email) = $1 AND status = 'active' AND deleted_at IS NULL AND password_hash IS NOT NULL LIMIT 1",
       [parsed.data.email.toLowerCase()],
     );
     const user = result.rows[0];
