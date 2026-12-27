@@ -5,6 +5,7 @@ export async function GET() {
     status: "ok",
     app: "NEXA AI",
     mode: process.env.APP_ENV ?? "development",
-    integrations: { ai: false, payments: false, database: false }
+    integrations: { ai: false, payments: false },
+    databaseConfigured: Boolean(process.env.DATABASE_URL)
   });
 }
