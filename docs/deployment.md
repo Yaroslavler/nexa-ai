@@ -25,8 +25,7 @@ The sample .env file is for local development only. Replace all local credential
 Create a fresh PostgreSQL database and apply migrations in order using a restricted migration role:
 
 ```bash
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/migrations/0001_initial.sql
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/migrations/0002_auth_password.sql
+npm run db:migrate
 ```
 
 The application role should not own the schema and should receive only the privileges it needs. Keep migration credentials separate from runtime credentials.
