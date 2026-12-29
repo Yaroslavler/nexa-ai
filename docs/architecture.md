@@ -1,4 +1,4 @@
-# NEXA AI architecture baseline
+# STALLCRUZ architecture baseline
 
 ## Current state
 The web application is a demo UI. The CI build is green. No authentication, production database, AI provider, storage, billing or payment webhook is active.
@@ -21,18 +21,13 @@ The web application is a demo UI. The CI build is green. No authentication, prod
 
 ## API conventions
 - Authenticate every user-scoped route and derive user ID from the verified session, never from request JSON.
-- Validate request bodies and enforce per-user quotas and payload-size limits.
-- Use idempotency keys for generation creation and payment creation.
-- Verify payment webhook signatures and deduplicate provider event IDs before applying state changes.
-- Do not trust client-supplied prices, model costs, credit amounts or payment status.
+- Validate request bodies and query parameters with strict schemas.
+- Use stable error codes and never expose provider internals, secrets or stack traces.
+- Make write operations idempotent where clients may retry.
+- Keep provider-specific payloads behind normalized adapters.
 
-## Russia launch gates
-- Decide the legal operator and business registration before enabling paid plans.
-- Complete a Russian-law review of personal-data processing, consent, privacy notice, data localization and any cross-border transfer to AI providers.
-- Sign provider agreements and review their retention/training terms before forwarding prompts or files.
-- Publish offer, refund rules and privacy documents; confirm tax, cash-register receipt and 54-FZ obligations with qualified advisers.
-- Obtain payment-provider approval and test signed webhooks before production billing.
-- Select hosting and storage regions based on the approved data-flow design.
-
-## Migration
-The initial PostgreSQL schema is in `db/migrations/0001_initial.sql`. Review it and apply it through a migration runner in a controlled environment; do not run ad-hoc production SQL.
+## Deployment and compliance
+- Keep the demo UI usable without live provider keys.
+- Do not enable public registration until database, email verification, abuse controls and recovery flows are ready.
+- Do not enable billing until merchant onboarding, signed webhook verification, receipts, refunds and legal documents are ready.
+- For the Russian market, review personal-data storage location and cross-border transfer obligations before processing customer data.
