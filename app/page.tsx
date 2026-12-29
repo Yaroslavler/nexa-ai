@@ -1,5 +1,145 @@
 "use client";
+
 import { useState } from "react";
-import { AudioLines, ArrowUpRight, ChevronDown, FileImage, Film, FolderKanban, MessageCircle, Plus, Search, Settings2, Sparkles, Zap } from "lucide-react";
-const items = [{name:"AI Chat",desc:"Общайся с языковыми моделями",icon:MessageCircle,tag:"ТЕКСТ"},{name:"Image Studio",desc:"Создавай и редактируй изображения",icon:FileImage,tag:"ИЗОБРАЖЕНИЯ"},{name:"Video Studio",desc:"Превращай идеи в видео",icon:Film,tag:"ВИДЕО"},{name:"Audio Studio",desc:"Голоса, речь и аудио",icon:AudioLines,tag:"АУДИО"}];
-export default function Home(){const [prompt,setPrompt]=useState("");const [notice,setNotice]=useState("");return <main className="layout"><aside className="sidebar"><a className="brand" href="#"><b>N</b>NEXA <em>AI</em></a><div className="workspace"><span>N</span><div><b>Personal workspace</b><small>Бесплатный план</small></div><ChevronDown size={15}/></div><label>WORKSPACE</label><nav>{[["Обзор",Sparkles],["AI Chat",MessageCircle],["Изображения",FileImage],["Видео",Film],["Аудио",AudioLines],["Мои проекты",FolderKanban]].map(([name,Icon]:any)=><button key={name} onClick={()=>setNotice(name+" — раздел готовится к подключению.")}><Icon size={17}/>{name}</button>)}</nav><div className="side-bottom"><button onClick={()=>setNotice("Настройки появятся после подключения авторизации.")}><Settings2 size={17}/>Настройки</button><div className="user"><b>Г</b><span><strong>Гость</strong><small>Демо-аккаунт</small></span></div></div></aside><section className="main"><header><span>Workspace　/　<b>Обзор</b></span><div><a className="login-link" href="/login">Войти</a><span className="credits"><Zap size={14}/> 0 кредитов</span><button className="upgrade" onClick={()=>setNotice("Оплата будет подключена после настройки платёжного провайдера.")}>Выбрать план <ArrowUpRight size={14}/></button><Search size={17}/></div></header><div className="content"><div className="hero"><div><small>● ONE SPACE. EVERY POSSIBILITY.</small><h1>Твоя идея.<br/><i>Безграничный AI.</i></h1><p>Всё необходимое для творчества и работы — в одном пространстве.</p></div><div className="orb"><b>N</b></div></div><section className="assistant"><div><Sparkles size={16}/> NEXA ASSISTANT <span>PREVIEW</span></div><textarea value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Опиши, что хочешь создать или узнать..."/><footer><small>AI-помощник подберёт подходящий инструмент</small><button onClick={()=>setNotice(prompt.trim()?"Демо-режим: для генерации нужно подключить серверные AI API.":"Сначала опиши свою задачу.")}>Начать <ArrowUpRight size={15}/></button></footer></section>{notice&&<div className="notice" role="status">{notice}<button onClick={()=>setNotice("")}>×</button></div>}<div className="section-title"><div><small>DISCOVER</small><h2>Исследуй возможности</h2></div><button onClick={()=>setNotice("Каталог инструментов будет расширяться.")}>Все инструменты <ArrowUpRight size={15}/></button></div><div className="cards">{items.map(item=><button className="tool" key={item.name} onClick={()=>setNotice(item.name+": демонстрационный раздел. Реальные интеграции ещё не подключены.")}><div className="tool-icon"><item.icon size={21}/></div><small>{item.tag}</small><h3>{item.name}</h3><p>{item.desc}</p><ArrowUpRight className="arrow" size={17}/></button>)}</div><div className="lower"><section className="panel"><div className="section-title"><div><small>YOUR SPACE</small><h2>Последние проекты</h2></div><button onClick={()=>setNotice("Сохранение проектов появится после подключения базы данных.")}><Plus size={16}/></button></div><div className="empty"><FolderKanban size={25}/><b>Здесь появятся твои проекты</b><p>Создавай, сохраняй и продолжай работу в любое время.</p></div></section><section className="panel balance"><small>USAGE</small><h2>Твой баланс</h2><strong>0 <small>кредитов</small></strong><div className="progress"></div><p>Демо-режим · реальные списания отключены</p></section></div><div className="bottom-note">© 2026 NEXA AI <span>DEMO ENVIRONMENT</span></div></div></section></main>}
+import {
+  AudioLines, ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown,
+  CircleHelp, Clapperboard, Compass, FileImage, FolderKanban, Layers3,
+  MessageCircle, Plus, Search, Settings2, Sparkles, WandSparkles, Zap
+} from "lucide-react";
+
+const tools = [
+  { title: "Изображения", subtitle: "Создавай визуалы из текста и референсов", category: "IMAGE STUDIO", icon: FileImage, tone: "violet", action: "Открыт раздел изображений. Подключение AI-модели будет следующим этапом." },
+  { title: "Видео", subtitle: "Превращай идеи и кадры в движение", category: "VIDEO STUDIO", icon: Clapperboard, tone: "blue", action: "Открыт раздел видео. Подключение видеомоделей будет следующим этапом." },
+  { title: "AI-чат", subtitle: "Исследуй идеи и работай с текстом", category: "AI ASSISTANT", icon: MessageCircle, tone: "orange", action: "Открыт AI-чат. Для ответов нужно подключить языковую модель." },
+  { title: "Аудио", subtitle: "Голоса, озвучка и звуковые идеи", category: "AUDIO LAB", icon: AudioLines, tone: "pink", action: "Открыт аудиораздел. Подключение аудиомоделей будет следующим этапом." },
+];
+
+export default function Home() {
+  const [prompt, setPrompt] = useState("");
+  const [notice, setNotice] = useState("");
+  const [mode, setMode] = useState<"image" | "video">("image");
+  const [ratio, setRatio] = useState("16:9");
+
+  function start() {
+    setNotice(prompt.trim()
+      ? "Идея готова. Для запуска генерации нужно подключить AI-провайдера и сервер очередей."
+      : "Сначала напиши, что хочешь создать.");
+  }
+
+  return (
+    <main className="studio-shell">
+      <aside className="sidebar">
+        <a className="brand" href="/" aria-label="STALLCRUZ — главная">
+          <span className="brand-mark">S<span>.</span></span>
+          <span className="brand-word">STALL<span>CRUZ</span></span>
+        </a>
+
+        <button className="workspace-switch" onClick={() => setNotice("Переключение рабочих пространств появится позже.")}>
+          <span className="workspace-avatar">S</span>
+          <span className="workspace-copy"><strong>Моё пространство</strong><small>Личный workspace</small></span>
+          <ChevronDown size={15} />
+        </button>
+
+        <div className="nav-label">WORKSPACE</div>
+        <nav className="side-nav" aria-label="Основная навигация">
+          <button className="nav-item active" onClick={() => setNotice("Ты уже на главной странице.")}><Compass size={17}/>Обзор</button>
+          <button className="nav-item" onClick={() => setNotice(tools[0].action)}><FileImage size={17}/>Изображения<span className="nav-soon">SOON</span></button>
+          <button className="nav-item" onClick={() => setNotice(tools[1].action)}><Clapperboard size={17}/>Видео<span className="nav-soon">SOON</span></button>
+          <button className="nav-item" onClick={() => setNotice(tools[2].action)}><MessageCircle size={17}/>AI-чат<span className="nav-soon">SOON</span></button>
+          <button className="nav-item" onClick={() => setNotice(tools[3].action)}><AudioLines size={17}/>Аудио<span className="nav-soon">SOON</span></button>
+          <button className="nav-item" onClick={() => setNotice("Проекты появятся после подключения базы данных.")}><FolderKanban size={17}/>Мои проекты</button>
+        </nav>
+
+        <div className="sidebar-bottom">
+          <button className="nav-item" onClick={() => setNotice("Центр помощи появится перед публичным запуском.")}><CircleHelp size={17}/>Помощь</button>
+          <button className="nav-item" onClick={() => setNotice("Настройки профиля появятся после завершения авторизации.")}><Settings2 size={17}/>Настройки</button>
+          <div className="sidebar-user">
+            <div className="user-avatar">G</div>
+            <div><strong>Гость</strong><small>Демо-режим</small></div>
+            <span className="user-menu">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <section className="studio-main">
+        <header className="topbar">
+          <div className="breadcrumbs"><span>Пространство</span><i>/</i><strong>Обзор</strong></div>
+          <div className="top-actions">
+            <button className="search-trigger" onClick={() => setNotice("Поиск по проектам и инструментам появится позже.")}><Search size={16}/><span>Поиск</span><kbd>⌘ K</kbd></button>
+            <span className="credit-pill"><Zap size={14}/> 0 кредитов</span>
+            <a className="sign-in" href="/login">Войти <ArrowUpRight size={14}/></a>
+          </div>
+        </header>
+
+        <div className="studio-content">
+          <section className="welcome-row">
+            <div>
+              <div className="eyebrow"><span className="eyebrow-dot"/> YOUR CREATIVE SPACE</div>
+              <h1>Идеи становятся<br/><em>реальностью.</em></h1>
+              <p className="welcome-copy">Твоя творческая студия с AI-инструментами для изображений, видео, текста и звука.</p>
+              <div className="welcome-meta"><span><Check size={13}/> Всё в одном пространстве</span><span><Layers3 size={13}/> Единый рабочий процесс</span></div>
+            </div>
+            <div className="hero-art" aria-hidden="true">
+              <div className="hero-art-grid"/>
+              <div className="hero-art-glow"/>
+              <div className="hero-orbit orbit-one"/>
+              <div className="hero-orbit orbit-two"/>
+              <div className="hero-core"><span>S</span></div>
+              <div className="hero-art-caption"><span>SC / 001</span><span>CREATE WITHOUT LIMITS</span></div>
+            </div>
+          </section>
+
+          <section className="prompt-panel">
+            <div className="prompt-heading"><div><WandSparkles size={17}/><strong>С чего начнём?</strong></div><span>ТВОЯ ИДЕЯ — ТВОЙ СТАРТ</span></div>
+            <textarea value={prompt} onChange={e => setPrompt(e.target.value)} placeholder="Опиши идею, которую хочешь воплотить..."/>
+            <div className="prompt-footer">
+              <div className="prompt-controls">
+                <div className="mode-switch">
+                  <button className={mode === "image" ? "selected" : ""} onClick={() => setMode("image")}><FileImage size={14}/> Изображение</button>
+                  <button className={mode === "video" ? "selected" : ""} onClick={() => setMode("video")}><Clapperboard size={14}/> Видео</button>
+                </div>
+                <button className="ratio-button" onClick={() => setRatio(ratio === "16:9" ? "9:16" : ratio === "9:16" ? "1:1" : "16:9")}> <Layers3 size={14}/> {ratio} <ChevronDown size={13}/></button>
+              </div>
+              <button className="create-button" onClick={start}>Создать <ArrowRight size={16}/></button>
+            </div>
+          </section>
+
+          {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Закрыть уведомление">×</button></div>}
+
+          <section className="tools-section">
+            <div className="section-heading"><div><div className="eyebrow">EXPLORE THE STUDIO</div><h2>Твои инструменты</h2></div><button onClick={() => setNotice("Новые инструменты будут добавляться по мере подключения моделей.")}>Все инструменты <ArrowUpRight size={15}/></button></div>
+            <div className="tool-grid">
+              {tools.map((tool, index) => {
+                const Icon = tool.icon;
+                return <button className={`tool-card ${tool.tone}`} key={tool.title} onClick={() => setNotice(tool.action)}>
+                  <div className="tool-card-top"><span className="tool-icon"><Icon size={20}/></span><span className="tool-index">0{index + 1}</span></div>
+                  <span className="tool-category">{tool.category}</span>
+                  <strong>{tool.title}</strong>
+                  <p>{tool.subtitle}</p>
+                  <span className="tool-arrow"><ArrowUpRight size={17}/></span>
+                </button>;
+              })}
+            </div>
+          </section>
+
+          <section className="bottom-grid">
+            <div className="recent-panel">
+              <div className="section-heading compact"><div><div className="eyebrow">YOUR WORK</div><h2>Последние проекты</h2></div><button onClick={() => setNotice("Сохранение проектов станет доступно после подключения базы данных.")}>Открыть проекты <ArrowUpRight size={14}/></button></div>
+              <div className="empty-projects"><div className="empty-symbol"><Plus size={21}/></div><strong>Твоё пространство начинается здесь</strong><p>Созданные изображения, видео и другие работы будут собраны в одном месте.</p></div>
+            </div>
+            <div className="plan-panel">
+              <div className="plan-top"><span className="plan-icon"><Zap size={16}/></span><span>ТЕКУЩИЙ ДОСТУП</span></div>
+              <h3>Free workspace</h3>
+              <p>Исследуй пространство и подготовь свои первые идеи.</p>
+              <div className="plan-divider"/>
+              <div className="plan-stat"><span>Доступно кредитов</span><strong>0</strong></div>
+              <button onClick={() => setNotice("Тарифы и оплата появятся после подключения платёжной системы.")}>Посмотреть планы <ArrowUpRight size={14}/></button>
+            </div>
+          </section>
+
+          <footer className="page-footer"><span>© 2026 STALLCRUZ</span><span>BUILT FOR CREATORS <ArrowDown size={11}/></span></footer>
+        </div>
+      </section>
+    </main>
+  );
+}
