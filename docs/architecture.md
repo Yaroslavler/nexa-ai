@@ -1,4 +1,4 @@
-# NEXA AI architecture baseline
+# STALLCRUZ architecture baseline
 
 ## Current state
 The web application is a demo UI. The CI build is green. No authentication, production database, AI provider, storage, billing or payment webhook is active.

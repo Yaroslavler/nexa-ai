@@ -1,4 +1,4 @@
--- NEXA AI initial schema
+-- STALLCRUZ initial schema
 -- Apply with a migration runner after configuring DATABASE_URL.
 -- PostgreSQL 15+. Never store provider secrets in these tables.
 
