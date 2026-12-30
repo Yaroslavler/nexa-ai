@@ -1,145 +1,121 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
-  AudioLines, ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown,
-  CircleHelp, Clapperboard, Compass, FileImage, FolderKanban, Layers3,
-  MessageCircle, Plus, Search, Settings2, Sparkles, WandSparkles, Zap
+  ArrowRight, ArrowUpRight, Check, ChevronDown, Clapperboard, FileText,
+  Lightbulb, Menu, MessageSquareText, Repeat2, Sparkles, Target, X, Zap
 } from "lucide-react";
 
 const tools = [
-  { title: "Изображения", subtitle: "Создавай визуалы из текста и референсов", category: "IMAGE STUDIO", icon: FileImage, tone: "violet", action: "Открыт раздел изображений. Подключение AI-модели будет следующим этапом." },
-  { title: "Видео", subtitle: "Превращай идеи и кадры в движение", category: "VIDEO STUDIO", icon: Clapperboard, tone: "blue", action: "Открыт раздел видео. Подключение видеомоделей будет следующим этапом." },
-  { title: "AI-чат", subtitle: "Исследуй идеи и работай с текстом", category: "AI ASSISTANT", icon: MessageCircle, tone: "orange", action: "Открыт AI-чат. Для ответов нужно подключить языковую модель." },
-  { title: "Аудио", subtitle: "Голоса, озвучка и звуковые идеи", category: "AUDIO LAB", icon: AudioLines, tone: "pink", action: "Открыт аудиораздел. Подключение аудиомоделей будет следующим этапом." },
+  { icon: Lightbulb, number: "01", name: "Идеи для контента", desc: "Темы и рубрики под твою нишу, аудиторию и цели.", tag: "CONTENT IDEAS" },
+  { icon: Clapperboard, number: "02", name: "Сценарии коротких видео", desc: "Хуки, развитие сюжета, кадры и финальный призыв к действию.", tag: "REELS & SHORTS" },
+  { icon: MessageSquareText, number: "03", name: "Посты и подписи", desc: "Публикации, описания и серии постов в нужной тональности.", tag: "SOCIAL COPY" },
+  { icon: Repeat2, number: "04", name: "Адаптация контента", desc: "Превращай одну идею в несколько форматов и площадок.", tag: "REPURPOSE" },
+  { icon: Target, number: "05", name: "Контент-план", desc: "Собирай понятный план публикаций на неделю или месяц.", tag: "PLANNING" },
+  { icon: FileText, number: "06", name: "Голос бренда", desc: "Сохраняй стиль, лексику и правила коммуникации проекта.", tag: "BRAND VOICE" },
+];
+
+const faqs = [
+  ["Что такое STALLCRUZ?", "Это рабочее пространство с AI-инструментами для авторов, блогеров и SMM-специалистов. Оно помогает пройти путь от идеи до готового контент-материала."],
+  ["Нужно ли уметь писать промпты?", "Нет. Инструменты будут работать через понятные формы: ниша, аудитория, площадка, цель и желаемый стиль."],
+  ["Какие площадки будут поддерживаться?", "На старте мы ориентируемся на форматы Telegram, ВКонтакте, YouTube Shorts и вертикальных видео. Доступность отдельных площадок и функций будет зависеть от их правил и API."],
+  ["Можно ли попробовать бесплатно?", "Планируем бесплатный стартовый лимит, чтобы можно было оценить качество и рабочий процесс до покупки."],
+  ["Когда появится оплата?", "Платежи подключим после завершения серверной части, проверки безопасности и выбора провайдера, который подходит для российского рынка."],
 ];
 
 export default function Home() {
-  const [prompt, setPrompt] = useState("");
-  const [notice, setNotice] = useState("");
-  const [mode, setMode] = useState<"image" | "video">("image");
-  const [ratio, setRatio] = useState("16:9");
-
-  function start() {
-    setNotice(prompt.trim()
-      ? "Идея готова. Для запуска генерации нужно подключить AI-провайдера и сервер очередей."
-      : "Сначала напиши, что хочешь создать.");
-  }
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <main className="studio-shell">
-      <aside className="sidebar">
-        <a className="brand" href="/" aria-label="STALLCRUZ — главная">
+    <main className="marketing-shell">
+      <header className="site-header">
+        <Link className="brand" href="/" aria-label="STALLCRUZ — главная">
           <span className="brand-mark">S<span>.</span></span>
           <span className="brand-word">STALL<span>CRUZ</span></span>
-        </a>
-
-        <button className="workspace-switch" onClick={() => setNotice("Переключение рабочих пространств появится позже.")}>
-          <span className="workspace-avatar">S</span>
-          <span className="workspace-copy"><strong>Моё пространство</strong><small>Личный workspace</small></span>
-          <ChevronDown size={15} />
-        </button>
-
-        <div className="nav-label">WORKSPACE</div>
-        <nav className="side-nav" aria-label="Основная навигация">
-          <button className="nav-item active" onClick={() => setNotice("Ты уже на главной странице.")}><Compass size={17}/>Обзор</button>
-          <button className="nav-item" onClick={() => setNotice(tools[0].action)}><FileImage size={17}/>Изображения<span className="nav-soon">SOON</span></button>
-          <button className="nav-item" onClick={() => setNotice(tools[1].action)}><Clapperboard size={17}/>Видео<span className="nav-soon">SOON</span></button>
-          <button className="nav-item" onClick={() => setNotice(tools[2].action)}><MessageCircle size={17}/>AI-чат<span className="nav-soon">SOON</span></button>
-          <button className="nav-item" onClick={() => setNotice(tools[3].action)}><AudioLines size={17}/>Аудио<span className="nav-soon">SOON</span></button>
-          <button className="nav-item" onClick={() => setNotice("Проекты появятся после подключения базы данных.")}><FolderKanban size={17}/>Мои проекты</button>
+        </Link>
+        <button className="mobile-menu" aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
+        <nav className={menuOpen ? "site-nav open" : "site-nav"}>
+          <a href="#tools" onClick={() => setMenuOpen(false)}>Инструменты</a>
+          <a href="#workflow" onClick={() => setMenuOpen(false)}>Как это работает</a>
+          <a href="#pricing" onClick={() => setMenuOpen(false)}>Тарифы</a>
+          <a href="#faq" onClick={() => setMenuOpen(false)}>Вопросы</a>
         </nav>
-
-        <div className="sidebar-bottom">
-          <button className="nav-item" onClick={() => setNotice("Центр помощи появится перед публичным запуском.")}><CircleHelp size={17}/>Помощь</button>
-          <button className="nav-item" onClick={() => setNotice("Настройки профиля появятся после завершения авторизации.")}><Settings2 size={17}/>Настройки</button>
-          <div className="sidebar-user">
-            <div className="user-avatar">G</div>
-            <div><strong>Гость</strong><small>Демо-режим</small></div>
-            <span className="user-menu">•••</span>
-          </div>
+        <div className="header-actions">
+          <Link className="header-login" href="/login">Войти</Link>
+          <Link className="button button-small" href="/login">Начать бесплатно <ArrowUpRight size={14}/></Link>
         </div>
-      </aside>
+      </header>
 
-      <section className="studio-main">
-        <header className="topbar">
-          <div className="breadcrumbs"><span>Пространство</span><i>/</i><strong>Обзор</strong></div>
-          <div className="top-actions">
-            <button className="search-trigger" onClick={() => setNotice("Поиск по проектам и инструментам появится позже.")}><Search size={16}/><span>Поиск</span><kbd>⌘ K</kbd></button>
-            <span className="credit-pill"><Zap size={14}/> 0 кредитов</span>
-            <a className="sign-in" href="/login">Войти <ArrowUpRight size={14}/></a>
+      <section className="hero-section">
+        <div className="hero-backdrop"/>
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="status-dot"/> AI WORKSPACE FOR CREATORS</div>
+          <h1>Создавай контент.<br/><em>Не трать время</em><br/>на рутину.</h1>
+          <p className="hero-description">Идеи, сценарии, посты и контент-планы в одном рабочем пространстве. STALLCRUZ помогает авторам и SMM-командам быстрее превращать задачи в готовые материалы.</p>
+          <div className="hero-actions">
+            <Link className="button" href="/login">Попробовать бесплатно <ArrowRight size={16}/></Link>
+            <a className="text-link" href="#tools">Изучить инструменты <ArrowUpRight size={15}/></a>
           </div>
-        </header>
-
-        <div className="studio-content">
-          <section className="welcome-row">
-            <div>
-              <div className="eyebrow"><span className="eyebrow-dot"/> YOUR CREATIVE SPACE</div>
-              <h1>Идеи становятся<br/><em>реальностью.</em></h1>
-              <p className="welcome-copy">Твоя творческая студия с AI-инструментами для изображений, видео, текста и звука.</p>
-              <div className="welcome-meta"><span><Check size={13}/> Всё в одном пространстве</span><span><Layers3 size={13}/> Единый рабочий процесс</span></div>
+          <div className="hero-proof"><span><Check size={14}/> Без сложных промптов</span><span><Check size={14}/> Единый рабочий процесс</span></div>
+        </div>
+        <div className="hero-visual" aria-label="Предпросмотр рабочего пространства STALLCRUZ">
+          <div className="visual-top"><div className="window-dots"><i/><i/><i/></div><span>STALLCRUZ / CONTENT STUDIO</span><span className="visual-live"><b/> WORKSPACE</span></div>
+          <div className="visual-body">
+            <div className="visual-sidebar"><div className="visual-logo">S.</div><div className="visual-side-active"><Sparkles size={15}/></div><div><Clapperboard size={15}/></div><div><FileText size={15}/></div><div><Target size={15}/></div></div>
+            <div className="visual-work">
+              <div className="visual-greeting"><small>ТВОЁ ПРОСТРАНСТВО</small><strong>Что создаём сегодня?</strong><span>Выбери задачу — остальное соберём вместе.</span></div>
+              <div className="visual-prompt"><span><Sparkles size={14}/> Новая задача</span><p>Придумай 5 идей Reels для кофейни с авторским меню...</p><div className="visual-prompt-bottom"><small>Короткое видео · 9:16</small><b><ArrowRight size={14}/></b></div></div>
+              <div className="visual-mini-grid"><div><Lightbulb size={15}/><b>Идеи</b><small>Найти тему</small></div><div><Clapperboard size={15}/><b>Сценарий</b><small>Собрать ролик</small></div><div><MessageSquareText size={15}/><b>Публикация</b><small>Написать текст</small></div></div>
             </div>
-            <div className="hero-art" aria-hidden="true">
-              <div className="hero-art-grid"/>
-              <div className="hero-art-glow"/>
-              <div className="hero-orbit orbit-one"/>
-              <div className="hero-orbit orbit-two"/>
-              <div className="hero-core"><span>S</span></div>
-              <div className="hero-art-caption"><span>SC / 001</span><span>CREATE WITHOUT LIMITS</span></div>
-            </div>
-          </section>
+          </div>
+          <div className="visual-glow"/>
+          <div className="visual-float"><span><Zap size={14}/></span><div><b>От идеи к публикации</b><small>В одном пространстве</small></div></div>
+        </div>
+        <div className="hero-bottom-line"><span>01 / CONTENT WORKSPACE</span><span>BUILT FOR THE NEXT IDEA <ArrowDownIcon/></span></div>
+      </section>
 
-          <section className="prompt-panel">
-            <div className="prompt-heading"><div><WandSparkles size={17}/><strong>С чего начнём?</strong></div><span>ТВОЯ ИДЕЯ — ТВОЙ СТАРТ</span></div>
-            <textarea value={prompt} onChange={e => setPrompt(e.target.value)} placeholder="Опиши идею, которую хочешь воплотить..."/>
-            <div className="prompt-footer">
-              <div className="prompt-controls">
-                <div className="mode-switch">
-                  <button className={mode === "image" ? "selected" : ""} onClick={() => setMode("image")}><FileImage size={14}/> Изображение</button>
-                  <button className={mode === "video" ? "selected" : ""} onClick={() => setMode("video")}><Clapperboard size={14}/> Видео</button>
-                </div>
-                <button className="ratio-button" onClick={() => setRatio(ratio === "16:9" ? "9:16" : ratio === "9:16" ? "1:1" : "16:9")}> <Layers3 size={14}/> {ratio} <ChevronDown size={13}/></button>
-              </div>
-              <button className="create-button" onClick={start}>Создать <ArrowRight size={16}/></button>
-            </div>
-          </section>
+      <section className="audience-strip">
+        <span>ДЛЯ ТЕХ, КТО СОЗДАЁТ КОНТЕНТ</span>
+        <div><b>Блогеры</b><i/><b>SMM-специалисты</b><i/><b>Креаторы</b><i/><b>Небольшие команды</b></div>
+      </section>
 
-          {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Закрыть уведомление">×</button></div>}
-
-          <section className="tools-section">
-            <div className="section-heading"><div><div className="eyebrow">EXPLORE THE STUDIO</div><h2>Твои инструменты</h2></div><button onClick={() => setNotice("Новые инструменты будут добавляться по мере подключения моделей.")}>Все инструменты <ArrowUpRight size={15}/></button></div>
-            <div className="tool-grid">
-              {tools.map((tool, index) => {
-                const Icon = tool.icon;
-                return <button className={`tool-card ${tool.tone}`} key={tool.title} onClick={() => setNotice(tool.action)}>
-                  <div className="tool-card-top"><span className="tool-icon"><Icon size={20}/></span><span className="tool-index">0{index + 1}</span></div>
-                  <span className="tool-category">{tool.category}</span>
-                  <strong>{tool.title}</strong>
-                  <p>{tool.subtitle}</p>
-                  <span className="tool-arrow"><ArrowUpRight size={17}/></span>
-                </button>;
-              })}
-            </div>
-          </section>
-
-          <section className="bottom-grid">
-            <div className="recent-panel">
-              <div className="section-heading compact"><div><div className="eyebrow">YOUR WORK</div><h2>Последние проекты</h2></div><button onClick={() => setNotice("Сохранение проектов станет доступно после подключения базы данных.")}>Открыть проекты <ArrowUpRight size={14}/></button></div>
-              <div className="empty-projects"><div className="empty-symbol"><Plus size={21}/></div><strong>Твоё пространство начинается здесь</strong><p>Созданные изображения, видео и другие работы будут собраны в одном месте.</p></div>
-            </div>
-            <div className="plan-panel">
-              <div className="plan-top"><span className="plan-icon"><Zap size={16}/></span><span>ТЕКУЩИЙ ДОСТУП</span></div>
-              <h3>Free workspace</h3>
-              <p>Исследуй пространство и подготовь свои первые идеи.</p>
-              <div className="plan-divider"/>
-              <div className="plan-stat"><span>Доступно кредитов</span><strong>0</strong></div>
-              <button onClick={() => setNotice("Тарифы и оплата появятся после подключения платёжной системы.")}>Посмотреть планы <ArrowUpRight size={14}/></button>
-            </div>
-          </section>
-
-          <footer className="page-footer"><span>© 2026 STALLCRUZ</span><span>BUILT FOR CREATORS <ArrowDown size={11}/></span></footer>
+      <section className="section tools-section" id="tools">
+        <div className="section-intro"><div><div className="eyebrow">01 — THE TOOLKIT</div><h2>Всё необходимое<br/><em>для твоего контента.</em></h2></div><p>Не набор разрозненных генераторов, а понятный набор инструментов для ежедневной работы над публикациями.</p></div>
+        <div className="feature-grid">
+          {tools.map((tool) => { const Icon = tool.icon; return <article className="feature-card" key={tool.number}><div className="feature-top"><span className="feature-icon"><Icon size={20}/></span><span>{tool.number}</span></div><small>{tool.tag}</small><h3>{tool.name}</h3><p>{tool.desc}</p><span className="feature-arrow"><ArrowUpRight size={17}/></span></article>; })}
         </div>
       </section>
+
+      <section className="workflow-section" id="workflow">
+        <div className="section workflow-inner">
+          <div className="workflow-copy"><div className="eyebrow">02 — SIMPLE WORKFLOW</div><h2>От задачи<br/><em>до готового материала.</em></h2><p>Задай контекст один раз. Получай материалы, которые учитывают твою нишу, аудиторию, площадку и стиль общения.</p><Link className="text-link" href="/login">Открыть рабочее пространство <ArrowUpRight size={15}/></Link></div>
+          <div className="steps-list">
+            <div className="step"><span>01</span><div><b>Расскажи о проекте</b><p>Ниша, продукт, аудитория и тон коммуникации.</p></div><Check size={17}/></div>
+            <div className="step"><span>02</span><div><b>Выбери формат и цель</b><p>Сценарий, пост, контент-план или новая идея.</p></div><Check size={17}/></div>
+            <div className="step"><span>03</span><div><b>Получи основу и доработай</b><p>Редактируй результат и сохраняй удачные материалы.</p></div><Sparkles size={17}/></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section pricing-section" id="pricing">
+        <div className="section-intro"><div><div className="eyebrow">03 — ACCESS & PRICING</div><h2>Начни бесплатно.<br/><em>Расти в своём темпе.</em></h2></div><p>Планируем гибкую модель: бесплатный доступ для знакомства, подписка для регулярной работы и разовые пакеты для дополнительных задач.</p></div>
+        <div className="pricing-grid">
+          <article className="price-card"><small>STARTER</small><h3>Бесплатно</h3><p>Чтобы попробовать рабочий процесс.</p><ul><li><Check size={15}/> Стартовый лимит генераций</li><li><Check size={15}/> Базовые инструменты</li><li><Check size={15}/> Личная история материалов</li></ul><Link href="/login" className="button button-outline">Создать аккаунт <ArrowRight size={15}/></Link></article>
+          <article className="price-card price-featured"><div className="price-label">ДЛЯ РЕГУЛЯРНОЙ РАБОТЫ</div><small>PRO</small><h3>499 ₽ <span>/ месяц*</span></h3><p>Для авторов и специалистов, которые создают контент каждую неделю.</p><ul><li><Check size={15}/> Расширенный лимит генераций</li><li><Check size={15}/> Все основные инструменты</li><li><Check size={15}/> Контекст и стиль проекта</li><li><Check size={15}/> История и сохранённые шаблоны</li></ul><Link href="/login" className="button" >Попробовать PRO <ArrowRight size={15}/></Link></article>
+          <article className="price-card"><small>EXTRA CREDITS</small><h3>Пакеты кредитов</h3><p>Для разовых задач без обязательной подписки.</p><ul><li><Check size={15}/> Дополнительные генерации</li><li><Check size={15}/> Покупка по мере необходимости</li><li><Check size={15}/> Кредиты поверх тарифа</li></ul><Link href="/login" className="button button-outline">Скоро доступно <ArrowRight size={15}/></Link></article>
+        </div>
+        <p className="pricing-note">* Цена PRO предварительная и будет подтверждена после расчёта стоимости AI-запросов и запуска платежей. Сейчас оплата не подключена.</p>
+      </section>
+
+      <section className="faq-section" id="faq"><div className="section faq-inner"><div><div className="eyebrow">04 — GOOD TO KNOW</div><h2>Остались вопросы?</h2><p>Коротко отвечаем о платформе и её запуске.</p></div><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{q}</span><ChevronDown size={17} className={openFaq===i?"rotated":""}/></button>{openFaq===i&&<p>{a}</p>}</div>)}</div></div></section>
+
+      <section className="final-cta"><div className="eyebrow">YOUR NEXT IDEA STARTS HERE</div><h2>Создавай больше.<br/><em>Оставайся собой.</em></h2><p>Собери свой контент-процесс в одном месте.</p><Link className="button" href="/login">Войти в STALLCRUZ <ArrowRight size={16}/></Link><div className="cta-orb"/></section>
+
+      <footer className="site-footer"><Link className="brand" href="/"><span className="brand-mark">S<span>.</span></span><span className="brand-word">STALL<span>CRUZ</span></span></Link><span>Рабочее пространство для создателей контента.</span><div><a href="#tools">Инструменты</a><a href="#pricing">Тарифы</a><a href="#faq">FAQ</a></div><small>© 2026 STALLCRUZ. Все права защищены.</small></footer>
     </main>
   );
 }
+
+function ArrowDownIcon() { return <span aria-hidden="true">↓</span>; }
