@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
+  ArrowDown, ArrowDownRight, ArrowUpRight, Check, ChevronDown,
   Clapperboard, Layers3, Menu, MessageSquareText, Repeat2, Sparkles, WandSparkles, X
 } from "lucide-react";
 import gsap from "gsap";
@@ -37,6 +37,7 @@ export default function Home() {
     const node = root.current;
     if (!node) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cleanups: Array<() => void> = [];
     const ctx = gsap.context(() => {
       if (reduce) return;
       const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
@@ -88,10 +89,10 @@ export default function Home() {
         const leave = () => { moveX(0); moveY(0); };
         el.addEventListener("pointermove", enter);
         el.addEventListener("pointerleave", leave);
-        ctx.add(() => { el.removeEventListener("pointermove", enter); el.removeEventListener("pointerleave", leave); });
+        cleanups.push(() => { el.removeEventListener("pointermove", enter); el.removeEventListener("pointerleave", leave); });
       });
     }, node);
-    return () => ctx.revert();
+    return () => { cleanups.forEach((cleanup) => cleanup()); ctx.revert(); };
   }, []);
 
   return (
