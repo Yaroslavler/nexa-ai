@@ -18,6 +18,7 @@ export async function GET() {
 
   return NextResponse.json({
     status: "ok",
+    checkedAt: new Date().toISOString(),
     app: "STALLCRUZ",
     service: "stallcruz-web",
     mode: process.env.APP_ENV ?? "development",
