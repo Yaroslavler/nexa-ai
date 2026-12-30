@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./motion-home.css";
+import "./stallcruz-clean.css";
 
 export const metadata: Metadata = {
-  title: "STALLCRUZ — Creative engine for content creators",
-  description: "Пространство для идей, сценариев и контента. Превращай замыслы в публикации с STALLCRUZ.",
+  title: "STALLCRUZ — Идеи, сценарии и посты в одном месте",
+  description: "Создавайте идеи, сценарии и публикации с помощью ИИ в одном удобном пространстве.",
   applicationName: "STALLCRUZ",
   robots: { index: true, follow: true },
 };
