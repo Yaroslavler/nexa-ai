@@ -1,50 +1,119 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Clapperboard, FileText, Lightbulb, Menu, MessageSquareText, Repeat2, Sparkles, Target, X } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ArrowRight, Menu, X, Sparkles, Play, WandSparkles, Clapperboard, MessageSquareText, CalendarDays, Repeat2, Layers3, MoveUpRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const tools = [
-  { icon: Lightbulb, number: "01", name: "Идеи для контента", desc: "Темы и рубрики под твою нишу, аудиторию и цели.", tag: "CONTENT IDEAS" },
-  { icon: Clapperboard, number: "02", name: "Сценарии коротких видео", desc: "Хуки, развитие сюжета, кадры и сильный финал.", tag: "REELS & SHORTS" },
-  { icon: MessageSquareText, number: "03", name: "Посты и подписи", desc: "Публикации, описания и тексты в нужной тональности.", tag: "SOCIAL COPY" },
-  { icon: Repeat2, number: "04", name: "Адаптация контента", desc: "Превращай одну идею в несколько форматов и площадок.", tag: "REPURPOSE" },
-  { icon: Target, number: "05", name: "Контент-план", desc: "Понятная система публикаций на неделю или месяц.", tag: "PLANNING" },
-  { icon: FileText, number: "06", name: "Голос бренда", desc: "Сохраняй стиль, лексику и характер своего проекта.", tag: "BRAND VOICE" },
+gsap.registerPlugin(ScrollTrigger);
+
+const capabilities = [
+  { n: "01", title: "Идеи", desc: "Находи темы, которые хочется досмотреть и дочитать.", icon: Sparkles, tag: "FIND THE ANGLE" },
+  { n: "02", title: "Сценарии", desc: "Превращай задумку в цепляющую историю для короткого видео.", icon: Clapperboard, tag: "MAKE IT MOVE" },
+  { n: "03", title: "Тексты", desc: "Пиши посты, заголовки и подписи в своём голосе.", icon: MessageSquareText, tag: "SAY IT RIGHT" },
+  { n: "04", title: "Контент-система", desc: "Собирай разрозненные идеи в последовательный план.", icon: CalendarDays, tag: "STAY IN MOTION" },
+  { n: "05", title: "Новый формат", desc: "Адаптируй одну сильную мысль под разные площадки.", icon: Repeat2, tag: "MAKE MORE" },
+  { n: "06", title: "Голос бренда", desc: "Сохраняй характер и узнаваемость каждой публикации.", icon: Layers3, tag: "SOUND LIKE YOU" },
 ];
-const faqs = [
-  ["Что такое STALLCRUZ?", "Это рабочее пространство с AI-инструментами для авторов, блогеров и SMM-специалистов. Оно помогает пройти путь от идеи до готового контент-материала."],
-  ["Нужно ли уметь писать промпты?", "Нет. Инструменты будут работать через понятные формы: ниша, аудитория, площадка, цель и желаемый стиль."],
-  ["Какие площадки будут поддерживаться?", "На старте мы ориентируемся на форматы Telegram, ВКонтакте, YouTube Shorts и вертикальных видео. Доступность отдельных площадок и функций будет зависеть от их правил и API."],
-  ["Можно ли попробовать бесплатно?", "Планируем бесплатный стартовый лимит, чтобы можно было оценить качество и рабочий процесс до покупки."],
-  ["Когда появится оплата?", "Платежи подключим после завершения серверной части, проверки безопасности и выбора провайдера для российского рынка."],
+const questions = [
+  ["Для кого создан STALLCRUZ?", "Для авторов, блогеров, SMM-специалистов и небольших команд, которым важно регулярно выпускать качественный контент."],
+  ["Нужно ли разбираться в промптах?", "Нет. Рабочий процесс строится вокруг понятных задач, контекста проекта и выбранного формата."],
+  ["Какие инструменты доступны сейчас?", "Публичная витрина показывает направление продукта. AI-генерация и оплата пока находятся в разработке."],
+  ["Когда можно будет зарегистрироваться?", "Регистрация откроется после завершения серверной части, проверки безопасности и подготовки инфраструктуры."],
 ];
 
 export default function Home() {
+  const root = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [faqOpen, setFaqOpen] = useState<number | null>(0);
+
+  useEffect(() => {
+    const node = root.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
+      intro.from(".motion-nav", { y: -24, opacity: 0, duration: .8 })
+        .from(".hero-kicker, .hero-title-line", { y: 70, opacity: 0, stagger: .12, duration: 1 }, "-=.35")
+        .from(".hero-copy, .hero-console", { y: 45, opacity: 0, stagger: .18, duration: 1 }, "-=.65")
+        .from(".hero-meta", { opacity: 0, duration: .7 }, "-=.3");
+      gsap.to(".orbit-one", { rotation: 360, duration: 32, repeat: -1, ease: "none" });
+      gsap.to(".orbit-two", { rotation: -360, duration: 46, repeat: -1, ease: "none" });
+      gsap.to(".console-float", { y: -13, duration: 2.4, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      gsap.utils.toArray<HTMLElement>(".reveal-up").forEach((el) => {
+        gsap.fromTo(el, { y: 65, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 86%", once: true } });
+      });
+      gsap.utils.toArray<HTMLElement>(".capability").forEach((el, i) => {
+        gsap.fromTo(el, { y: 70, rotate: i % 2 ? 2 : -2, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: .85, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      });
+      gsap.to(".marquee-track", { xPercent: -35, ease: "none", scrollTrigger: { trigger: ".marquee-wrap", start: "top bottom", end: "bottom top", scrub: 1 } });
+      gsap.to(".manifesto-word", { yPercent: -18, ease: "none", scrollTrigger: { trigger: ".manifesto", start: "top bottom", end: "bottom top", scrub: 1 } });
+    }, node);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <main className="marketing-shell editorial-shell">
-      <header className="site-header editorial-header">
-        <Link className="brand editorial-brand" href="/" aria-label="STALLCRUZ — главная"><span className="brand-mark">S<span>.</span></span><span className="brand-word">STALL<span>CRUZ</span></span></Link>
-        <button className="mobile-menu" aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
-        <nav className={menuOpen ? "site-nav open" : "site-nav"}>
-          <a href="#tools" onClick={() => setMenuOpen(false)}>Инструменты</a><a href="#workflow" onClick={() => setMenuOpen(false)}>Процесс</a><a href="#pricing" onClick={() => setMenuOpen(false)}>Тарифы</a><a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+    <main className="sc-site" ref={root}>
+      <header className="sc-nav motion-nav">
+        <Link href="/" className="sc-wordmark" aria-label="STALLCRUZ">STALLCRUZ</Link>
+        <nav className={menuOpen ? "sc-links is-open" : "sc-links"}>
+          <a href="#platform" onClick={() => setMenuOpen(false)}>Платформа</a>
+          <a href="#workflow" onClick={() => setMenuOpen(false)}>Как работает</a>
+          <a href="#plans" onClick={() => setMenuOpen(false)}>Доступ</a>
+          <a href="#questions" onClick={() => setMenuOpen(false)}>Вопросы</a>
         </nav>
-        <div className="header-actions"><Link className="header-login" href="/login">Войти</Link><Link className="button button-small" href="/login">Открыть пространство <ArrowUpRight size={14}/></Link></div>
+        <div className="sc-nav-end"><span className="sc-nav-status">CREATIVE SYSTEM / 01</span><Link href="/login" className="sc-nav-cta">Войти <ArrowUpRight size={15}/></Link></div>
+        <button className="sc-menu" aria-label="Открыть меню" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       </header>
-      <section className="hero-section editorial-hero">
-        <div className="hero-copy"><div className="eyebrow"><span className="status-dot"/> YOUR CREATIVE WORKSPACE</div><h1>Идеи обретают<br/><em>форму.</em></h1><p className="hero-description">Пространство, где стратегия встречается с воображением. Создавай идеи, сценарии и публикации — без лишней рутины и бесконечных черновиков.</p><div className="hero-actions"><Link className="button" href="/login">Начать создавать <ArrowUpRight size={16}/></Link><a className="text-link" href="#tools">Исследовать платформу <ArrowDown size={14}/></a></div><div className="hero-proof"><span><Check size={14}/> Для авторов и команд</span><span><Check size={14}/> От идеи до публикации</span></div></div>
-        <div className="hero-visual editorial-visual"><div className="visual-image"><div className="visual-image-caption"><span>THE CREATIVE PROCESS</span><span>01 — 06</span></div></div><div className="visual-note"><span className="note-star"><Sparkles size={17}/></span><div><small>СТУДИЯ ИДЕЙ</small><b>Твоя следующая<br/>сильная публикация.</b></div><ArrowUpRight size={18}/></div><div className="visual-index">STALLCRUZ / CONTENT STUDIO</div></div>
-        <div className="hero-bottom-line"><span>01 / CREATIVE WORKSPACE</span><span>SCROLL TO EXPLORE ↓</span></div>
+
+      <section className="sc-hero">
+        <div className="hero-ambient orbit-one"/><div className="hero-ambient orbit-two"/>
+        <div className="hero-main">
+          <div className="hero-kicker"><span className="kicker-line"/> THE CREATIVE ENGINE <span>EST. 2026</span></div>
+          <h1 className="sc-display"><span className="hero-title-line">МЫСЛИ</span><span className="hero-title-line title-indent">СТАНОВЯТСЯ</span><span className="hero-title-line title-outline">КОНТЕНТОМ<span className="title-mark">®</span></span></h1>
+          <div className="hero-bottom">
+            <div className="hero-copy"><p>Твоя идея — отправная точка. STALLCRUZ помогает превратить её в сценарий, публикацию и систему, которая работает на тебя.</p><Link href="/login" className="sc-primary">Исследовать платформу <ArrowUpRight size={17}/></Link></div>
+            <div className="hero-side-note"><span>01 / 04</span><span>IDEA → DIRECTION → CREATION → RESULT</span><a href="#platform">Листай, чтобы увидеть <ArrowDownRight size={16}/></a></div>
+          </div>
+        </div>
+        <div className="hero-console">
+          <div className="console-top"><span>STALLCRUZ / CREATIVE DESK</span><span className="console-live">PREVIEW MODE</span></div>
+          <div className="console-body">
+            <div className="console-label">YOUR NEXT BIG IDEA</div>
+            <div className="console-prompt">Как сделать так, чтобы люди<br/><em>досмотрели до конца?</em></div>
+            <div className="console-divider"/>
+            <div className="console-result"><span className="result-symbol"><WandSparkles size={18}/></span><div><small>СЦЕНАРИЙ / 30 СЕКУНД</small><b>Начни не с ответа.<br/>Начни с неожиданности.</b></div><ArrowUpRight size={19}/></div>
+            <div className="console-tags"><span>HOOK</span><span>STORY</span><span>PAYOFF</span></div>
+          </div>
+          <div className="console-float"><span className="float-icon"><Play size={14} fill="currentColor"/></span><span><b>Идея в движении</b><small>SHORT-FORM / READY TO SHAPE</small></span><span className="float-arrow">↗</span></div>
+        </div>
+        <div className="hero-footer"><span>INDEPENDENT CREATIVE PLATFORM</span><span>SCROLL TO DISCOVER ↓</span><span>55°45' N — DIGITAL SPACE</span></div>
       </section>
-      <section className="audience-strip editorial-strip"><span>СОЗДАНО ДЛЯ ТЕХ, КТО СОЗДАЁТ</span><div><b>Блогеры</b><i/><b>SMM-специалисты</b><i/><b>Креаторы</b><i/><b>Небольшие команды</b></div></section>
-      <section className="section tools-section editorial-section" id="tools"><div className="section-intro"><div><div className="eyebrow">02 — THE TOOLKIT</div><h2>Меньше рутины.<br/><em>Больше замысла.</em></h2></div><p>Инструменты, которые поддерживают весь творческий цикл: от первого вопроса до материала, готового к публикации.</p></div><div className="feature-grid editorial-feature-grid">{tools.map((tool) => { const Icon = tool.icon; return <article className="feature-card editorial-feature-card" key={tool.number}><div className="feature-top"><span className="feature-icon"><Icon size={20}/></span><span>{tool.number}</span></div><small>{tool.tag}</small><h3>{tool.name}</h3><p>{tool.desc}</p><span className="feature-arrow"><ArrowUpRight size={17}/></span></article>; })}</div></section>
-      <section className="workflow-section editorial-workflow" id="workflow"><div className="section workflow-inner"><div className="workflow-copy"><div className="eyebrow">03 — A CLEAR PROCESS</div><h2>От мысли<br/><em>к результату.</em></h2><p>Один раз расскажи о своём проекте. STALLCRUZ поможет сохранять контекст и создавать материалы в едином стиле.</p><Link className="text-link" href="/login">Открыть рабочее пространство <ArrowUpRight size={15}/></Link></div><div className="steps-list"><div className="step"><span>01</span><div><b>Задай контекст</b><p>Ниша, продукт, аудитория и тон коммуникации.</p></div><Check size={17}/></div><div className="step"><span>02</span><div><b>Выбери направление</b><p>Сценарий, пост, контент-план или новая идея.</p></div><Check size={17}/></div><div className="step"><span>03</span><div><b>Доработай и сохрани</b><p>Редактируй результат и собирай свою библиотеку материалов.</p></div><Sparkles size={17}/></div></div></div></section>
-      <section className="section pricing-section editorial-section" id="pricing"><div className="section-intro"><div><div className="eyebrow">04 — ACCESS & PRICING</div><h2>Твой ритм.<br/><em>Твои возможности.</em></h2></div><p>Планируем гибкую модель: бесплатный доступ для знакомства и подписку для регулярной работы.</p></div><div className="pricing-grid"><article className="price-card editorial-price-card"><small>STARTER</small><h3>Бесплатно</h3><p>Чтобы познакомиться с платформой.</p><ul><li><Check size={15}/> Стартовый лимит генераций</li><li><Check size={15}/> Базовые инструменты</li><li><Check size={15}/> История материалов</li></ul><Link href="/login" className="button button-outline">Создать аккаунт <ArrowRight size={15}/></Link></article><article className="price-card price-featured editorial-price-featured"><div className="price-label">ДЛЯ РЕГУЛЯРНОЙ РАБОТЫ</div><small>PRO</small><h3>499 ₽ <span>/ месяц*</span></h3><p>Для авторов и специалистов, которые создают контент каждую неделю.</p><ul><li><Check size={15}/> Расширенный лимит генераций</li><li><Check size={15}/> Основные инструменты</li><li><Check size={15}/> Контекст и стиль проекта</li><li><Check size={15}/> Сохранённые материалы</li></ul><Link href="/login" className="button">Попробовать PRO <ArrowRight size={15}/></Link></article><article className="price-card editorial-price-card"><small>EXTRA CREDITS</small><h3>Пакеты кредитов</h3><p>Дополнительные возможности по мере необходимости.</p><ul><li><Check size={15}/> Дополнительные генерации</li><li><Check size={15}/> Без обязательной подписки</li><li><Check size={15}/> Поверх основного тарифа</li></ul><span className="price-coming">СКОРО ДОСТУПНО</span></article></div><p className="pricing-note">* Цена PRO предварительная. Оплата пока не подключена.</p></section>
-      <section className="faq-section editorial-faq" id="faq"><div className="section faq-inner"><div><div className="eyebrow">05 — GOOD TO KNOW</div><h2>Есть вопросы?</h2><p>Самое важное о платформе и её запуске.</p></div><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button onClick={()=>setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{q}</span><ChevronDown size={17} className={openFaq===i?"rotated":""}/></button>{openFaq===i&&<p>{a}</p>}</div>)}</div></div></section>
-      <section className="final-cta editorial-cta"><div className="eyebrow">MAKE ROOM FOR GREAT IDEAS</div><h2>Создавай смелее.<br/><em>Думай шире.</em></h2><p>Твоя следующая идея начинается здесь.</p><Link className="button" href="/login">Войти в STALLCRUZ <ArrowUpRight size={16}/></Link><span className="cta-symbol">S.</span></section>
-      <footer className="site-footer editorial-footer"><Link className="brand editorial-brand" href="/"><span className="brand-mark">S<span>.</span></span><span className="brand-word">STALL<span>CRUZ</span></span></Link><span>Рабочее пространство для создателей контента.</span><div><a href="#tools">Инструменты</a><a href="#pricing">Тарифы</a><a href="#faq">FAQ</a></div><small>© 2026 STALLCRUZ. Все права защищены.</small></footer>
+
+      <div className="marquee-wrap"><div className="marquee-track"><span>MAKE IDEAS MATTER</span><i>✳</i><span>CREATE WITH INTENT</span><i>✳</i><span>MAKE IDEAS MATTER</span><i>✳</i><span>CREATE WITH INTENT</span><i>✳</i></div></div>
+
+      <section className="sc-manifesto manifesto" id="platform">
+        <div className="manifesto-top reveal-up"><span>02 / THE POINT OF VIEW</span><span>LESS FRICTION. MORE CREATION.</span></div>
+        <div className="manifesto-content"><p className="manifesto-lead reveal-up">Творчество не должно тонуть в рутине.</p><h2 className="sc-display manifesto-word">СОЗДАВАЙ.<br/><em>НЕ ЗАСТРЕВАЙ.</em></h2><div className="manifesto-bottom reveal-up"><p>Когда идеи, тексты и планы собраны в одном пространстве, появляется место для главного — твоего взгляда и твоего стиля.</p><span>STALLCRUZ IS BUILT<br/>FOR THE NEXT IDEA.</span></div></div>
+      </section>
+
+      <section className="sc-capabilities">
+        <div className="cap-head reveal-up"><div><span className="sc-overline">03 / THE TOOLSET</span><h2 className="sc-display">ОДНА МЫСЛЬ.<br/><em>МНОГО ФОРМ.</em></h2></div><p>Инструменты не диктуют, что создавать. Они помогают быстрее добраться до того, что ты хочешь сказать.</p></div>
+        <div className="cap-list">{capabilities.map((item) => { const Icon = item.icon; return <article className="capability" key={item.n}><span className="cap-number">{item.n}</span><div className="cap-icon"><Icon size={22}/></div><div className="cap-text"><small>{item.tag}</small><h3>{item.title}</h3><p>{item.desc}</p></div><span className="cap-arrow"><ArrowUpRight size={21}/></span></article>; })}</div>
+        <div className="cap-foot"><span>TOOLS THAT MOVE WITH YOUR PROCESS</span><span>06 / 06</span></div>
+      </section>
+
+      <section className="sc-process" id="workflow">
+        <div className="process-left reveal-up"><span className="sc-overline">04 / FROM THOUGHT TO OUTPUT</span><h2 className="sc-display">НЕ НУЖНО<br/>НАЧИНАТЬ<br/><em>С НУЛЯ.</em></h2><p>Один раз задай контекст проекта. Дальше развивай идеи, меняй форматы и сохраняй единый голос бренда.</p><Link href="/login" className="sc-text-link">Посмотреть рабочее пространство <ArrowUpRight size={16}/></Link></div>
+        <div className="process-flow"><div className="flow-step reveal-up"><span>01</span><div><small>CONTEXT</small><b>Расскажи о проекте</b><p>Ниша, аудитория, цель и характер коммуникации.</p></div><span className="flow-symbol">↗</span></div><div className="flow-step reveal-up"><span>02</span><div><small>DIRECTION</small><b>Выбери направление</b><p>Идея, короткое видео, пост или контент-план.</p></div><span className="flow-symbol">↗</span></div><div className="flow-step reveal-up"><span>03</span><div><small>CREATION</small><b>Доработай результат</b><p>Уточняй, редактируй и собирай свою библиотеку.</p></div><span className="flow-symbol">↗</span></div></div>
+      </section>
+
+      <section className="sc-access" id="plans"><div className="access-copy reveal-up"><span className="sc-overline">05 / ACCESS</span><h2 className="sc-display">ТВОЙ ТЕМП.<br/><em>ТВОЙ МАСШТАБ.</em></h2><p>Начни с основ. Расширяй возможности, когда контента становится больше.</p></div><div className="access-panel reveal-up"><div className="access-row"><span>01 / STARTER</span><b>Базовый доступ</b><small>СТАРТОВЫЙ ЛИМИТ · ИСТОРИЯ МАТЕРИАЛОВ</small></div><div className="access-row"><span>02 / PRO</span><b>Для регулярной работы</b><small>РАСШИРЕННЫЕ ВОЗМОЖНОСТИ · СТИЛЬ ПРОЕКТА</small></div><div className="access-bottom"><span>ПЛАНИРУЕМАЯ ЦЕНА PRO — 499 ₽ / МЕСЯЦ*</span><span>* ПРЕДВАРИТЕЛЬНО. ОПЛАТА НЕ ПОДКЛЮЧЕНА.</span></div></div></section>
+
+      <section className="sc-faq" id="questions"><div className="faq-heading reveal-up"><span className="sc-overline">06 / GOOD TO KNOW</span><h2 className="sc-display">ПО ДЕЛУ.</h2><p>Коротко о том, что важно знать перед стартом.</p></div><div className="sc-faq-list">{questions.map(([q,a],i)=><div className="sc-faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i}><span>0{i+1}</span><b>{q}</b><span className={faqOpen===i?"faq-plus active":"faq-plus"}>+</span></button>{faqOpen===i&&<p>{a}</p>}</div>)}</div></section>
+
+      <section className="sc-last"><div className="last-orbit"/><span className="sc-overline reveal-up">YOUR NEXT IDEA STARTS HERE</span><h2 className="sc-display reveal-up">ПРИДУМАЙ<br/><em>БОЛЬШЕ.</em></h2><Link href="/login" className="sc-primary reveal-up">STALLCRUZ / ВХОД <MoveUpRight size={17}/></Link><span className="last-index">SC — 2026</span></section>
+      <footer className="sc-footer"><Link href="/" className="sc-wordmark">STALLCRUZ</Link><span>Рабочее пространство для создателей контента.</span><div><a href="#platform">Платформа</a><a href="#plans">Доступ</a><a href="#questions">Вопросы</a></div><small>© 2026 STALLCRUZ</small></footer>
     </main>
   );
 }
