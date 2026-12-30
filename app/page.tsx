@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, ArrowRight, Menu, X, Sparkles, Play, WandSparkles, Clapperboard, MessageSquareText, CalendarDays, Repeat2, Layers3, MoveUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Menu, X, Sparkles, Play, WandSparkles, Clapperboard, MessageSquareText, CalendarDays, Repeat2, Layers3, MoveUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
