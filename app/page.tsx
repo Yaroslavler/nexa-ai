@@ -2,118 +2,193 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Menu, X, Sparkles, Play, WandSparkles, Clapperboard, MessageSquareText, CalendarDays, Repeat2, Layers3, MoveUpRight } from "lucide-react";
+import {
+  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
+  Clapperboard, Layers3, Menu, MessageSquareText, Repeat2, Sparkles, WandSparkles, X
+} from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const capabilities = [
-  { n: "01", title: "Идеи", desc: "Находи темы, которые хочется досмотреть и дочитать.", icon: Sparkles, tag: "FIND THE ANGLE" },
-  { n: "02", title: "Сценарии", desc: "Превращай задумку в цепляющую историю для короткого видео.", icon: Clapperboard, tag: "MAKE IT MOVE" },
-  { n: "03", title: "Тексты", desc: "Пиши посты, заголовки и подписи в своём голосе.", icon: MessageSquareText, tag: "SAY IT RIGHT" },
-  { n: "04", title: "Контент-система", desc: "Собирай разрозненные идеи в последовательный план.", icon: CalendarDays, tag: "STAY IN MOTION" },
-  { n: "05", title: "Новый формат", desc: "Адаптируй одну сильную мысль под разные площадки.", icon: Repeat2, tag: "MAKE MORE" },
-  { n: "06", title: "Голос бренда", desc: "Сохраняй характер и узнаваемость каждой публикации.", icon: Layers3, tag: "SOUND LIKE YOU" },
+const tools = [
+  { n: "01", title: "Идеи", text: "Находи сильные темы и новые углы для контента.", icon: Sparkles, output: "ТЕМА, КОТОРУЮ ЗАМЕТЯТ" },
+  { n: "02", title: "Сценарии", text: "Строй истории с мощным началом и точным финалом.", icon: Clapperboard, output: "СЦЕНАРИЙ С ХУКОМ И ФИНАЛОМ" },
+  { n: "03", title: "Публикации", text: "Создавай посты, заголовки и подписи в своём стиле.", icon: MessageSquareText, output: "ТЕКСТ, ГОТОВЫЙ К ПУБЛИКАЦИИ" },
+  { n: "04", title: "Контент-план", text: "Превращай поток идей в понятную систему.", icon: Layers3, output: "ПЛАН НА НЕДЕЛЮ ИЛИ МЕСЯЦ" },
+  { n: "05", title: "Адаптация", text: "Раскрывай одну идею в нескольких форматах.", icon: Repeat2, output: "ОДНА ИДЕЯ — РАЗНЫЕ ФОРМАТЫ" },
+  { n: "06", title: "Голос бренда", text: "Сохраняй характер коммуникации в каждом тексте.", icon: WandSparkles, output: "ЕДИНЫЙ СТИЛЬ КОММУНИКАЦИИ" },
 ];
+
 const questions = [
-  ["Для кого создан STALLCRUZ?", "Для авторов, блогеров, SMM-специалистов и небольших команд, которым важно регулярно выпускать качественный контент."],
-  ["Нужно ли разбираться в промптах?", "Нет. Рабочий процесс строится вокруг понятных задач, контекста проекта и выбранного формата."],
-  ["Какие инструменты доступны сейчас?", "Публичная витрина показывает направление продукта. AI-генерация и оплата пока находятся в разработке."],
-  ["Когда можно будет зарегистрироваться?", "Регистрация откроется после завершения серверной части, проверки безопасности и подготовки инфраструктуры."],
+  ["Кому подойдёт STALLCRUZ?", "Авторам, блогерам, SMM-специалистам и небольшим командам, которые хотят создавать контент системно и без лишней рутины."],
+  ["Нужно ли уметь писать промпты?", "Нет. Ты выбираешь задачу и задаёшь контекст проекта. Сложные инструкции не должны становиться отдельной работой."],
+  ["Можно ли уже пользоваться всеми инструментами?", "Сейчас сайт показывает концепцию платформы. Инструменты AI и платёжная система ещё готовятся к запуску."],
+  ["Когда откроется регистрация?", "Доступ откроется после завершения серверной части и обязательных проверок безопасности."],
 ];
 
 export default function Home() {
   const root = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeTool, setActiveTool] = useState(1);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
 
   useEffect(() => {
     const node = root.current;
-    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!node) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
+      if (reduce) return;
       const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
-      intro.from(".motion-nav", { y: -24, opacity: 0, duration: .8 })
-        .from(".hero-kicker, .hero-title-line", { y: 70, opacity: 0, stagger: .12, duration: 1 }, "-=.35")
-        .from(".hero-copy, .hero-console", { y: 45, opacity: 0, stagger: .18, duration: 1 }, "-=.65")
-        .from(".hero-meta", { opacity: 0, duration: .7 }, "-=.3");
-      gsap.to(".orbit-one", { rotation: 360, duration: 32, repeat: -1, ease: "none" });
-      gsap.to(".orbit-two", { rotation: -360, duration: 46, repeat: -1, ease: "none" });
-      gsap.to(".console-float", { y: -13, duration: 2.4, yoyo: true, repeat: -1, ease: "sine.inOut" });
-      gsap.utils.toArray<HTMLElement>(".reveal-up").forEach((el) => {
-        gsap.fromTo(el, { y: 65, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 86%", once: true } });
+      intro.from(".sc-nav", { y: -30, autoAlpha: 0, duration: .8 })
+        .from(".hero-eyebrow", { y: 24, autoAlpha: 0, duration: .6 }, "-=.35")
+        .from(".hero-line", { yPercent: 115, rotate: 3, autoAlpha: 0, stagger: .13, duration: 1.05 }, "-=.25")
+        .from(".hero-description, .hero-actions", { y: 28, autoAlpha: 0, stagger: .12, duration: .75 }, "-=.55")
+        .from(".hero-stage", { scale: .88, rotate: 4, autoAlpha: 0, duration: 1.1 }, "-=.8")
+        .from(".hero-bottom", { autoAlpha: 0, y: 15, duration: .5 }, "-=.4");
+
+      gsap.to(".hero-orbit", { rotate: 360, duration: 38, repeat: -1, ease: "none" });
+      gsap.to(".hero-orbit-inner", { rotate: -360, duration: 27, repeat: -1, ease: "none" });
+      gsap.to(".stage-card-main", { y: -13, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      gsap.to(".stage-card-float", { y: 12, rotate: 5, duration: 3.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      gsap.to(".hero-grid", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".sc-hero", start: "top top", end: "bottom top", scrub: 1.2 } });
+      gsap.to(".ticker-track", { xPercent: -28, ease: "none", scrollTrigger: { trigger: ".ticker", start: "top bottom", end: "bottom top", scrub: 1 } });
+
+      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
+        gsap.fromTo(el, { y: 70, autoAlpha: 0 }, {
+          y: 0, autoAlpha: 1, duration: .95, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true }
+        });
       });
-      gsap.utils.toArray<HTMLElement>(".capability").forEach((el, i) => {
-        gsap.fromTo(el, { y: 70, rotate: i % 2 ? 2 : -2, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: .85, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      gsap.utils.toArray<HTMLElement>(".tool-row").forEach((el, i) => {
+        gsap.fromTo(el, { x: i % 2 ? 65 : -65, autoAlpha: 0 }, {
+          x: 0, autoAlpha: 1, duration: .8, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 90%", once: true }
+        });
       });
-      gsap.to(".marquee-track", { xPercent: -35, ease: "none", scrollTrigger: { trigger: ".marquee-wrap", start: "top bottom", end: "bottom top", scrub: 1 } });
-      gsap.to(".manifesto-word", { yPercent: -18, ease: "none", scrollTrigger: { trigger: ".manifesto", start: "top bottom", end: "bottom top", scrub: 1 } });
+      gsap.from(".process-card", {
+        y: 80, rotate: (i) => i % 2 ? 3 : -3, autoAlpha: 0, stagger: .16, duration: .9, ease: "power3.out",
+        scrollTrigger: { trigger: ".process-grid", start: "top 78%", once: true }
+      });
+      gsap.from(".closing-title span", {
+        yPercent: 120, autoAlpha: 0, stagger: .12, duration: 1, ease: "power4.out",
+        scrollTrigger: { trigger: ".sc-closing", start: "top 70%", once: true }
+      });
+      gsap.to(".closing-orbit", { scale: 1.18, opacity: .35, repeat: -1, yoyo: true, duration: 4, ease: "sine.inOut" });
+
+      const magnetic = gsap.utils.toArray<HTMLElement>(".magnetic");
+      magnetic.forEach((el) => {
+        const moveX = gsap.quickTo(el, "x", { duration: .35, ease: "power3.out" });
+        const moveY = gsap.quickTo(el, "y", { duration: .35, ease: "power3.out" });
+        const enter = (event: PointerEvent) => {
+          const r = el.getBoundingClientRect();
+          moveX((event.clientX - r.left - r.width / 2) * .12);
+          moveY((event.clientY - r.top - r.height / 2) * .12);
+        };
+        const leave = () => { moveX(0); moveY(0); };
+        el.addEventListener("pointermove", enter);
+        el.addEventListener("pointerleave", leave);
+        ctx.add(() => { el.removeEventListener("pointermove", enter); el.removeEventListener("pointerleave", leave); });
+      });
     }, node);
     return () => ctx.revert();
   }, []);
 
   return (
     <main className="sc-site" ref={root}>
-      <header className="sc-nav motion-nav">
-        <Link href="/" className="sc-wordmark" aria-label="STALLCRUZ">STALLCRUZ</Link>
-        <nav className={menuOpen ? "sc-links is-open" : "sc-links"}>
+      <header className="sc-nav">
+        <Link href="/" className="sc-brand" aria-label="STALLCRUZ">STALL<span>CRUZ</span><i>.</i></Link>
+        <nav className={menuOpen ? "sc-nav-links is-open" : "sc-nav-links"}>
           <a href="#platform" onClick={() => setMenuOpen(false)}>Платформа</a>
-          <a href="#workflow" onClick={() => setMenuOpen(false)}>Как работает</a>
-          <a href="#plans" onClick={() => setMenuOpen(false)}>Доступ</a>
-          <a href="#questions" onClick={() => setMenuOpen(false)}>Вопросы</a>
+          <a href="#tools" onClick={() => setMenuOpen(false)}>Инструменты</a>
+          <a href="#process" onClick={() => setMenuOpen(false)}>Как это работает</a>
+          <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
         </nav>
-        <div className="sc-nav-end"><span className="sc-nav-status">CREATIVE SYSTEM / 01</span><Link href="/login" className="sc-nav-cta">Войти <ArrowUpRight size={15}/></Link></div>
-        <button className="sc-menu" aria-label="Открыть меню" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
+        <div className="sc-nav-right"><span className="nav-status"><i/> CREATIVE PLATFORM</span><Link href="/login" className="nav-login">Войти <ArrowUpRight size={16}/></Link></div>
+        <button className="nav-menu" aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       </header>
 
       <section className="sc-hero">
-        <div className="hero-ambient orbit-one"/><div className="hero-ambient orbit-two"/>
-        <div className="hero-main">
-          <div className="hero-kicker"><span className="kicker-line"/> THE CREATIVE ENGINE <span>EST. 2026</span></div>
-          <h1 className="sc-display"><span className="hero-title-line">МЫСЛИ</span><span className="hero-title-line title-indent">СТАНОВЯТСЯ</span><span className="hero-title-line title-outline">КОНТЕНТОМ<span className="title-mark">®</span></span></h1>
-          <div className="hero-bottom">
-            <div className="hero-copy"><p>Твоя идея — отправная точка. STALLCRUZ помогает превратить её в сценарий, публикацию и систему, которая работает на тебя.</p><Link href="/login" className="sc-primary">Исследовать платформу <ArrowUpRight size={17}/></Link></div>
-            <div className="hero-side-note"><span>01 / 04</span><span>IDEA → DIRECTION → CREATION → RESULT</span><a href="#platform">Листай, чтобы увидеть <ArrowDownRight size={16}/></a></div>
+        <div className="hero-grid"/>
+        <div className="hero-orbit"><div className="hero-orbit-inner"/></div>
+        <div className="hero-copy">
+          <div className="hero-eyebrow"><span className="eyebrow-dot"/> ТВОРЧЕСТВО БЕЗ ЛИШНЕЙ РУТИНЫ</div>
+          <h1 className="hero-title"><span className="hero-line">СОЗДАВАЙ</span><span className="hero-line">СМЕЛЕЕ<span className="hero-dot">.</span></span><span className="hero-line hero-outline">БЫСТРЕЕ.</span></h1>
+          <p className="hero-description">От первой идеи до готового контента — в одном пространстве. Меньше хаоса. Больше сильных решений.</p>
+          <div className="hero-actions"><Link href="/login" className="sc-button magnetic">Открыть платформу <ArrowUpRight size={18}/></Link><a href="#platform" className="sc-secondary">Узнать больше <ArrowDownRight size={18}/></a></div>
+        </div>
+        <div className="hero-stage" aria-label="Визуальная демонстрация платформы">
+          <div className="stage-ring stage-ring-one"/><div className="stage-ring stage-ring-two"/>
+          <div className="stage-index">SC / 001</div>
+          <div className="stage-card-main">
+            <div className="stage-top"><span className="stage-logo">S<span>.</span></span><span>CREATIVE WORKSPACE</span><span className="stage-live"><i/> LIVE IDEA</span></div>
+            <div className="stage-content"><span className="stage-label">ТВОЯ СЛЕДУЮЩАЯ ИДЕЯ</span><h2>Сделай так,<br/>чтобы <em>досмотрели.</em></h2><div className="stage-rule"/></div>
+            <div className="stage-output"><div className="output-icon"><WandSparkles size={20}/></div><div><span>РЕЗУЛЬТАТ</span><b>Сценарий короткого видео</b></div><ArrowUpRight size={19}/></div>
+            <div className="stage-progress"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
+          </div>
+          <div className="stage-card-float"><span className="float-spark"><Sparkles size={18}/></span><div><b>Идея найдена</b><span>ГОТОВА К РАЗВИТИЮ</span></div><Check size={17}/></div>
+          <div className="stage-number">01<span>/</span>06</div>
+        </div>
+        <div className="hero-bottom"><span>ИДЕЯ → ФОРМАТ → РЕЗУЛЬТАТ</span><a href="#platform">ЛИСТАЙ ВНИЗ <ArrowDown size={14}/></a><span>БУДУЩЕЕ СОЗДАНИЯ КОНТЕНТА</span></div>
+      </section>
+
+      <div className="ticker"><div className="ticker-track"><span>THINK BIGGER</span><i>✳</i><span>MAKE IT MATTER</span><i>✳</i><span>CREATE MORE</span><i>✳</i><span>THINK BIGGER</span><i>✳</i><span>MAKE IT MATTER</span><i>✳</i><span>CREATE MORE</span><i>✳</i></div></div>
+
+      <section className="sc-intro" id="platform">
+        <div className="section-index reveal"><span>01</span> / НОВЫЙ ПОДХОД К КОНТЕНТУ</div>
+        <div className="intro-layout">
+          <h2 className="reveal">ТВОЯ ИДЕЯ<br/>ЗАСЛУЖИВАЕТ<br/><em>БОЛЬШЕГО.</em></h2>
+          <div className="intro-side reveal"><div className="intro-mark">S<span>.</span></div><p>STALLCRUZ объединяет инструменты для создания контента в единый рабочий процесс. От первого импульса до публикации — без переключения между десятками сервисов.</p><a href="#tools">ПОСМОТРЕТЬ ВОЗМОЖНОСТИ <ArrowDownRight size={17}/></a></div>
+        </div>
+        <div className="intro-bottom reveal"><span>01 — ДУМАЙ</span><span>02 — СОЗДАВАЙ</span><span>03 — РАЗВИВАЙ</span><span className="intro-line"/></div>
+      </section>
+
+      <section className="sc-tools" id="tools">
+        <div className="tools-heading reveal"><div><div className="section-index dark-index"><span>02</span> / ИНСТРУМЕНТЫ</div><h2>ОДНО ПРОСТРАНСТВО.<br/><em>БОЛЬШЕ ВОЗМОЖНОСТЕЙ.</em></h2></div><p>Всё, что помогает создавать регулярно, сохранять свой стиль и превращать идеи в результат.</p></div>
+        <div className="tools-layout">
+          <div className="tools-list">{tools.map((tool, i) => { const Icon = tool.icon; return <button key={tool.n} className={activeTool === i ? "tool-row active" : "tool-row"} onMouseEnter={() => setActiveTool(i)} onFocus={() => setActiveTool(i)} onClick={() => setActiveTool(i)}><span className="tool-num">{tool.n}</span><Icon className="tool-icon" size={23}/><span className="tool-name">{tool.title}</span><ArrowUpRight className="tool-arrow" size={21}/></button>; })}</div>
+          <div className="tool-preview" aria-live="polite">
+            <div className="preview-top"><span>STALLCRUZ / OUTPUT</span><span>0{activeTool + 1} — 06</span></div>
+            <div className="preview-main"><div className="preview-symbol"><span>✳</span></div><span className="preview-overline">ИНСТРУМЕНТ ДЛЯ ТВОЕГО ПРОЦЕССА</span><h3>{tools[activeTool].title}<i>.</i></h3><p>{tools[activeTool].text}</p></div>
+            <div className="preview-bottom"><span>{tools[activeTool].output}</span><ArrowUpRight size={19}/></div>
+            <div className="preview-orbit"/>
           </div>
         </div>
-        <div className="hero-console">
-          <div className="console-top"><span>STALLCRUZ / CREATIVE DESK</span><span className="console-live">PREVIEW MODE</span></div>
-          <div className="console-body">
-            <div className="console-label">YOUR NEXT BIG IDEA</div>
-            <div className="console-prompt">Как сделать так, чтобы люди<br/><em>досмотрели до конца?</em></div>
-            <div className="console-divider"/>
-            <div className="console-result"><span className="result-symbol"><WandSparkles size={18}/></span><div><small>СЦЕНАРИЙ / 30 СЕКУНД</small><b>Начни не с ответа.<br/>Начни с неожиданности.</b></div><ArrowUpRight size={19}/></div>
-            <div className="console-tags"><span>HOOK</span><span>STORY</span><span>PAYOFF</span></div>
-          </div>
-          <div className="console-float"><span className="float-icon"><Play size={14} fill="currentColor"/></span><span><b>Идея в движении</b><small>SHORT-FORM / READY TO SHAPE</small></span><span className="float-arrow">↗</span></div>
+      </section>
+
+      <section className="sc-statement">
+        <div className="statement-ghost">CREATE</div>
+        <div className="statement-content reveal"><span className="section-index"><span>03</span> / ПРИНЦИП</span><h2>НЕ ТРАТЬ ВРЕМЯ<br/>НА <em>РУТИНУ.</em><br/>ТВОРИ.</h2><p>Пусть технологии берут на себя повторяющиеся задачи. Твоё внимание — для идей, которые действительно имеют значение.</p></div>
+        <div className="statement-mark">SC<span>®</span></div>
+      </section>
+
+      <section className="sc-process" id="process">
+        <div className="process-heading reveal"><div className="section-index"><span>04</span> / ПРОСТОЙ ПРОЦЕСС</div><h2>ОТ МЫСЛИ<br/><em>ДО ДЕЙСТВИЯ.</em></h2><p>Три понятных шага. Никакой сложной настройки.</p></div>
+        <div className="process-grid">
+          <article className="process-card"><span className="process-number">01</span><div className="process-icon"><Layers3 size={25}/></div><h3>Задай контекст</h3><p>Расскажи о проекте, аудитории и том, чего хочешь достичь.</p><span className="process-arrow">↗</span></article>
+          <article className="process-card process-card-dark"><span className="process-number">02</span><div className="process-icon"><Sparkles size={25}/></div><h3>Выбери задачу</h3><p>Создай идею, сценарий, публикацию или план развития.</p><span className="process-arrow">↗</span></article>
+          <article className="process-card"><span className="process-number">03</span><div className="process-icon"><ArrowUpRight size={25}/></div><h3>Доведи до результата</h3><p>Уточни детали, сохрани результат и используй его в работе.</p><span className="process-arrow">↗</span></article>
         </div>
-        <div className="hero-footer"><span>INDEPENDENT CREATIVE PLATFORM</span><span>SCROLL TO DISCOVER ↓</span><span>55°45&apos; N — DIGITAL SPACE</span></div>
       </section>
 
-      <div className="marquee-wrap"><div className="marquee-track"><span>MAKE IDEAS MATTER</span><i>✳</i><span>CREATE WITH INTENT</span><i>✳</i><span>MAKE IDEAS MATTER</span><i>✳</i><span>CREATE WITH INTENT</span><i>✳</i></div></div>
-
-      <section className="sc-manifesto manifesto" id="platform">
-        <div className="manifesto-top reveal-up"><span>02 / THE POINT OF VIEW</span><span>LESS FRICTION. MORE CREATION.</span></div>
-        <div className="manifesto-content"><p className="manifesto-lead reveal-up">Творчество не должно тонуть в рутине.</p><h2 className="sc-display manifesto-word">СОЗДАВАЙ.<br/><em>НЕ ЗАСТРЕВАЙ.</em></h2><div className="manifesto-bottom reveal-up"><p>Когда идеи, тексты и планы собраны в одном пространстве, появляется место для главного — твоего взгляда и твоего стиля.</p><span>STALLCRUZ IS BUILT<br/>FOR THE NEXT IDEA.</span></div></div>
+      <section className="sc-audience">
+        <div className="audience-title reveal"><div className="section-index"><span>05</span> / ДЛЯ ТЕХ, КТО СОЗДАЁТ</div><h2>ТВОЙ КОНТЕНТ.<br/><em>ТВОИ ПРАВИЛА.</em></h2></div>
+        <div className="audience-items reveal"><div><span>01</span><b>АВТОРАМ И БЛОГЕРАМ</b><p>Чтобы идеи не заканчивались.</p></div><div><span>02</span><b>SMM И МАРКЕТОЛОГАМ</b><p>Чтобы процессы работали системно.</p></div><div><span>03</span><b>КОМАНДАМ И БРЕНДАМ</b><p>Чтобы сохранять единый голос.</p></div></div>
       </section>
 
-      <section className="sc-capabilities">
-        <div className="cap-head reveal-up"><div><span className="sc-overline">03 / THE TOOLSET</span><h2 className="sc-display">ОДНА МЫСЛЬ.<br/><em>МНОГО ФОРМ.</em></h2></div><p>Инструменты не диктуют, что создавать. Они помогают быстрее добраться до того, что ты хочешь сказать.</p></div>
-        <div className="cap-list">{capabilities.map((item) => { const Icon = item.icon; return <article className="capability" key={item.n}><span className="cap-number">{item.n}</span><div className="cap-icon"><Icon size={22}/></div><div className="cap-text"><small>{item.tag}</small><h3>{item.title}</h3><p>{item.desc}</p></div><span className="cap-arrow"><ArrowUpRight size={21}/></span></article>; })}</div>
-        <div className="cap-foot"><span>TOOLS THAT MOVE WITH YOUR PROCESS</span><span>06 / 06</span></div>
+      <section className="sc-faq" id="faq">
+        <div className="faq-heading reveal"><div className="section-index"><span>06</span> / ВОПРОСЫ И ОТВЕТЫ</div><h2>ЕСТЬ<br/><em>ВОПРОСЫ?</em></h2><p>Самое важное — коротко и по делу.</p></div>
+        <div className="faq-list">{questions.map(([q, a], i) => <div className="faq-item" key={q}><button onClick={() => setFaqOpen(faqOpen === i ? null : i)} aria-expanded={faqOpen === i}><span>0{i + 1}</span><b>{q}</b><ChevronDown className={faqOpen === i ? "faq-chevron open" : "faq-chevron"}/></button><div className={faqOpen === i ? "faq-answer is-open" : "faq-answer"}><p>{a}</p></div></div>)}</div>
       </section>
 
-      <section className="sc-process" id="workflow">
-        <div className="process-left reveal-up"><span className="sc-overline">04 / FROM THOUGHT TO OUTPUT</span><h2 className="sc-display">НЕ НУЖНО<br/>НАЧИНАТЬ<br/><em>С НУЛЯ.</em></h2><p>Один раз задай контекст проекта. Дальше развивай идеи, меняй форматы и сохраняй единый голос бренда.</p><Link href="/login" className="sc-text-link">Посмотреть рабочее пространство <ArrowUpRight size={16}/></Link></div>
-        <div className="process-flow"><div className="flow-step reveal-up"><span>01</span><div><small>CONTEXT</small><b>Расскажи о проекте</b><p>Ниша, аудитория, цель и характер коммуникации.</p></div><span className="flow-symbol">↗</span></div><div className="flow-step reveal-up"><span>02</span><div><small>DIRECTION</small><b>Выбери направление</b><p>Идея, короткое видео, пост или контент-план.</p></div><span className="flow-symbol">↗</span></div><div className="flow-step reveal-up"><span>03</span><div><small>CREATION</small><b>Доработай результат</b><p>Уточняй, редактируй и собирай свою библиотеку.</p></div><span className="flow-symbol">↗</span></div></div>
+      <section className="sc-closing">
+        <div className="closing-orbit"/><div className="closing-kicker reveal">ТВОЯ СЛЕДУЮЩАЯ ИДЕЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+        <h2 className="closing-title"><span>СОЗДАВАЙ</span><span>БЕЗ <em>ГРАНИЦ.</em></span></h2>
+        <Link href="/login" className="sc-button closing-button magnetic">ПЕРЕЙТИ К STALLCRUZ <ArrowUpRight size={19}/></Link>
+        <div className="closing-stamp">STALLCRUZ / 2026</div>
       </section>
 
-      <section className="sc-access" id="plans"><div className="access-copy reveal-up"><span className="sc-overline">05 / ACCESS</span><h2 className="sc-display">ТВОЙ ТЕМП.<br/><em>ТВОЙ МАСШТАБ.</em></h2><p>Начни с основ. Расширяй возможности, когда контента становится больше.</p></div><div className="access-panel reveal-up"><div className="access-row"><span>01 / STARTER</span><b>Базовый доступ</b><small>СТАРТОВЫЙ ЛИМИТ · ИСТОРИЯ МАТЕРИАЛОВ</small></div><div className="access-row"><span>02 / PRO</span><b>Для регулярной работы</b><small>РАСШИРЕННЫЕ ВОЗМОЖНОСТИ · СТИЛЬ ПРОЕКТА</small></div><div className="access-bottom"><span>ПЛАНИРУЕМАЯ ЦЕНА PRO — 499 ₽ / МЕСЯЦ*</span><span>* ПРЕДВАРИТЕЛЬНО. ОПЛАТА НЕ ПОДКЛЮЧЕНА.</span></div></div></section>
-
-      <section className="sc-faq" id="questions"><div className="faq-heading reveal-up"><span className="sc-overline">06 / GOOD TO KNOW</span><h2 className="sc-display">ПО ДЕЛУ.</h2><p>Коротко о том, что важно знать перед стартом.</p></div><div className="sc-faq-list">{questions.map(([q,a],i)=><div className="sc-faq-item" key={q}><button onClick={()=>setFaqOpen(faqOpen===i?null:i)} aria-expanded={faqOpen===i}><span>0{i+1}</span><b>{q}</b><span className={faqOpen===i?"faq-plus active":"faq-plus"}>+</span></button>{faqOpen===i&&<p>{a}</p>}</div>)}</div></section>
-
-      <section className="sc-last"><div className="last-orbit"/><span className="sc-overline reveal-up">YOUR NEXT IDEA STARTS HERE</span><h2 className="sc-display reveal-up">ПРИДУМАЙ<br/><em>БОЛЬШЕ.</em></h2><Link href="/login" className="sc-primary reveal-up">STALLCRUZ / ВХОД <MoveUpRight size={17}/></Link><span className="last-index">SC — 2026</span></section>
-      <footer className="sc-footer"><Link href="/" className="sc-wordmark">STALLCRUZ</Link><span>Рабочее пространство для создателей контента.</span><div><a href="#platform">Платформа</a><a href="#plans">Доступ</a><a href="#questions">Вопросы</a></div><small>© 2026 STALLCRUZ</small></footer>
+      <footer className="sc-footer"><Link href="/" className="sc-brand">STALL<span>CRUZ</span><i>.</i></Link><p>Пространство для идей, которые становятся контентом.</p><div className="footer-links"><a href="#platform">Платформа</a><a href="#tools">Инструменты</a><a href="#faq">Вопросы</a></div><span className="footer-copy">© 2026 STALLCRUZ</span></footer>
     </main>
   );
 }
