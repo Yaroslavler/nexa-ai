@@ -2,6 +2,9 @@
   "name": "stallcruz",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "20.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,7 +19,8 @@
     "react-dom": "^19.2.3",
     "pg": "^8.16.3",
     "bcryptjs": "^3.0.2",
-    "zod": "^4.1.12"
+    "zod": "^4.1.12",
+    "typescript": "^5.8.2"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
@@ -24,7 +28,6 @@
     "@types/react-dom": "^19.0.4",
     "eslint": "^9.22.0",
     "eslint-config-next": "15.5.31",
-    "typescript": "^5.8.2",
     "@types/pg": "^8.15.5",
     "@eslint/eslintrc": "^3.3.1"
   },
