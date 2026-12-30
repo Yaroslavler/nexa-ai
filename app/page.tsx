@@ -2,142 +2,228 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight, ArrowUpRight, Lightbulb, Clapperboard, FileText,
-  CalendarDays, RefreshCw, AudioLines, ChevronDown, Menu, X
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const tools = [
-  { title: "Идеи", text: "Находите темы для публикаций и новых проектов.", icon: Lightbulb },
-  { title: "Сценарии", text: "Создавайте сценарии для коротких и длинных видео.", icon: Clapperboard },
-  { title: "Посты", text: "Пишите публикации, описания и подписи.", icon: FileText },
-  { title: "Контент-план", text: "Планируйте публикации на удобный период.", icon: CalendarDays },
-  { title: "Адаптация", text: "Преобразуйте материал под разные площадки и форматы.", icon: RefreshCw },
-  { title: "Голос бренда", text: "Сохраняйте единый стиль общения с аудиторией.", icon: AudioLines },
+  {
+    title: "Идеи",
+    description: "Находите интересные темы для публикаций и новых проектов.",
+  },
+  {
+    title: "Сценарии",
+    description: "Создавайте сценарии для коротких и длинных видео.",
+  },
+  {
+    title: "Публикации",
+    description: "Пишите посты, описания и подписи для социальных сетей.",
+  },
+  {
+    title: "Контент-план",
+    description: "Планируйте публикации и поддерживайте регулярность выхода.",
+  },
+  {
+    title: "Адаптация",
+    description: "Преобразуйте материалы под разные площадки и форматы.",
+  },
+  {
+    title: "Голос бренда",
+    description: "Сохраняйте единый стиль общения с вашей аудиторией.",
+  },
+];
+
+const steps = [
+  {
+    title: "Задай контекст",
+    description: "Расскажи о проекте, своей аудитории и целях.",
+  },
+  {
+    title: "Выбери задачу",
+    description: "Определи, что нужно создать: идею, пост или сценарий.",
+  },
+  {
+    title: "Получи результат",
+    description: "Используй готовый материал или адаптируй его под себя.",
+  },
+];
+
+const audiences = [
+  {
+    title: "Авторам и блогерам",
+    description: "Находите идеи и создавайте публикации для развития своего блога.",
+  },
+  {
+    title: "SMM и маркетологам",
+    description: "Быстрее готовьте материалы для клиентов и рекламных проектов.",
+  },
+  {
+    title: "Командам и брендам",
+    description: "Организуйте создание контента и поддерживайте единый стиль.",
+  },
 ];
 
 const questions = [
-  ["Что такое STALLCRUZ?", "Это платформа с ИИ-инструментами для создания идей, сценариев, постов и контент-планов."],
-  ["Нужно ли уметь работать с искусственным интеллектом?", "Нет. Достаточно описать задачу обычными словами — сервис поможет подготовить результат."],
-  ["Платформа уже доступна?", "Платформа находится в разработке. Открытие доступа объявим отдельно."],
-  ["Сколько будет стоить использование?", "Стоимость и доступные тарифы опубликуем перед запуском."],
+  {
+    question: "Что такое STALLCRUZ?",
+    answer:
+      "Это платформа с ИИ-инструментами для создания идей, сценариев, публикаций и контент-планов.",
+  },
+  {
+    question: "Нужно ли иметь опыт работы с ИИ?",
+    answer: "Нет. Достаточно описать свою задачу обычными словами.",
+  },
+  {
+    question: "Платформа уже доступна?",
+    answer:
+      "Сейчас STALLCRUZ находится в разработке. Открытие доступа будет объявлено отдельно.",
+  },
+  {
+    question: "Сколько будет стоить использование?",
+    answer:
+      "Стоимость и доступные тарифы опубликуем перед запуском платформы.",
+  },
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [faqOpen, setFaqOpen] = useState<number | null>(0);
-  const closeMenu = () => setMenuOpen(false);
+  const [activeQuestion, setActiveQuestion] = useState<number | null>(0);
 
   return (
-    <main className="sc-clean">
-      <header className="clean-nav">
-        <Link href="/" className="clean-brand" aria-label="STALLCRUZ — главная">STALLCRUZ<span>.</span></Link>
-        <nav className={menuOpen ? "clean-nav-links is-open" : "clean-nav-links"} aria-label="Основная навигация">
-          <a href="#platform" onClick={closeMenu}>Платформа</a>
-          <a href="#tools" onClick={closeMenu}>Инструменты</a>
-          <a href="#process" onClick={closeMenu}>Как это работает</a>
-          <a href="#faq" onClick={closeMenu}>Вопросы</a>
+    <main className="sc-page">
+      <header className="sc-header">
+        <Link href="/" className="sc-logo">
+          STALLCRUZ
+        </Link>
+
+        <nav className="sc-navigation" aria-label="Основная навигация">
+          <a href="#tools">Инструменты</a>
+          <a href="#process">Как это работает</a>
+          <a href="#faq">FAQ</a>
         </nav>
-        <Link href="/login" className="clean-nav-login">Войти <ArrowUpRight size={16}/></Link>
-        <button className="clean-menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}>{menuOpen ? <X/> : <Menu/>}</button>
+
+        <Link href="/login" className="sc-login">
+          Войти
+        </Link>
       </header>
 
-      <section className="clean-hero">
-        <div className="clean-hero-copy">
-          <span className="clean-eyebrow"><i/> ПЛАТФОРМА ДЛЯ СОЗДАНИЯ КОНТЕНТА</span>
-          <h1>Идеи, сценарии<br/>и посты — <span>в одном месте.</span></h1>
-          <p>STALLCRUZ помогает создавать контент с помощью ИИ — от первой идеи до готового текста.</p>
-          <Link href="/login" className="clean-button">Узнать о запуске <ArrowUpRight size={18}/></Link>
+      <section className="sc-hero">
+        <div className="sc-hero-content">
+          <h1>Идеи, сценарии и посты в одном окне</h1>
+          <p>
+            Создавайте контент с помощью ИИ — от первой идеи до готовой
+            публикации.
+          </p>
+          <Link href="/login" className="sc-primary-button">
+            Открыть платформу
+          </Link>
         </div>
-        <div className="clean-example-wrap">
-          <div className="clean-example">
-            <div className="example-head"><span className="example-brand">S<span>.</span></span><span>Пример результата</span></div>
-            <div className="example-body">
-              <span className="example-type">ИДЕЯ ДЛЯ ПУБЛИКАЦИИ</span>
-              <h2>Как привлечь первых клиентов</h2>
-              <p>Три ошибки, которые мешают начинающему бизнесу находить клиентов.</p>
-              <ol>
-                <li><span>01</span> Нет чёткого предложения</li>
-                <li><span>02</span> Нерегулярные публикации</li>
-                <li><span>03</span> Непонимание своей аудитории</li>
-              </ol>
-            </div>
-            <div className="example-foot"><span>Готовая основа для вашего контента</span><ArrowUpRight size={17}/></div>
-          </div>
-          <div className="clean-orbit orbit-one"/><div className="clean-orbit orbit-two"/>
-        </div>
+
+        <article className="sc-example">
+          <h2>Как привлечь первых клиентов</h2>
+          <p>
+            Три ошибки, которые мешают начинающему бизнесу находить клиентов.
+          </p>
+          <ul>
+            <li>Нет чёткого предложения</li>
+            <li>Нерегулярные публикации</li>
+            <li>Непонимание своей аудитории</li>
+          </ul>
+        </article>
       </section>
 
-      <section className="clean-intro clean-section" id="platform">
-        <div className="clean-section-copy">
-          <span className="clean-kicker">ПЛАТФОРМА</span>
-          <h2>Всё для контента.<br/><span>В одном пространстве.</span></h2>
+      <section className="sc-section sc-tools" id="tools">
+        <div className="sc-section-heading">
+          <h2>6 инструментов для работы с контентом</h2>
+          <p>
+            Всё необходимое для создания и развития контента в одном
+            пространстве.
+          </p>
         </div>
-        <p className="clean-section-description">Забудьте о десятках вкладок и разрозненных заметках. Работайте над идеями, текстами и планами в одном удобном месте.</p>
-      </section>
 
-      <section className="clean-tools clean-section" id="tools">
-        <div className="clean-section-heading">
-          <div><span className="clean-kicker">ВОЗМОЖНОСТИ</span><h2>Инструменты для<br/>каждой задачи</h2></div>
-          <p>От поиска идеи до готового контента для публикации.</p>
-        </div>
-        <div className="clean-tool-grid">
-          {tools.map(({ title, text, icon: Icon }) => (
-            <article className="clean-tool-card" key={title}>
-              <div className="clean-tool-icon"><Icon size={22} strokeWidth={1.7}/></div>
-              <h3>{title}</h3><p>{text}</p>
+        <div className="sc-tools-grid">
+          {tools.map((tool) => (
+            <article className="sc-card" key={tool.title}>
+              <h3>{tool.title}</h3>
+              <p>{tool.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="clean-process clean-section" id="process">
-        <div className="clean-section-heading">
-          <div><span className="clean-kicker">ПРОСТОЙ ПРОЦЕСС</span><h2>От задачи<br/>до готового текста</h2></div>
-          <p>Три понятных шага — без сложной настройки и специальных знаний.</p>
+      <section className="sc-section sc-process" id="process">
+        <div className="sc-section-heading">
+          <h2>Три шага до готового поста</h2>
+          <p>
+            От описания задачи до материала, который можно использовать.
+          </p>
         </div>
-        <div className="clean-steps">
-          <article><span className="clean-step-number">01</span><h3>Опишите проект</h3><p>Расскажите о своей теме, аудитории и задаче.</p></article>
-          <article><span className="clean-step-number">02</span><h3>Выберите формат</h3><p>Укажите, что хотите создать: идею, пост или сценарий.</p></article>
-          <article><span className="clean-step-number">03</span><h3>Получите готовый текст</h3><p>Используйте результат или адаптируйте его под себя.</p></article>
+
+        <div className="sc-steps-grid">
+          {steps.map((step) => (
+            <article className="sc-step-card" key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="clean-audience clean-section">
-        <div className="clean-section-heading">
-          <div><span className="clean-kicker">ДЛЯ КОГО</span><h2>Для тех, кто<br/>работает с контентом</h2></div>
-          <p>Меньше времени на подготовку — больше внимания развитию проекта.</p>
+      <section className="sc-section sc-audience">
+        <div className="sc-section-heading">
+          <h2>Кому подойдёт STALLCRUZ</h2>
+          <p>
+            Для тех, кто создаёт контент самостоятельно или вместе с командой.
+          </p>
         </div>
-        <div className="clean-audience-grid">
-          <article><span className="audience-symbol">01</span><h3>Блогеры</h3><p>Находите новые темы и регулярно выпускайте интересные публикации.</p></article>
-          <article><span className="audience-symbol">02</span><h3>SMM-специалисты</h3><p>Быстрее готовьте материалы и ведите несколько проектов.</p></article>
-          <article><span className="audience-symbol">03</span><h3>Команды</h3><p>Упрощайте совместную работу над идеями и контентом.</p></article>
+
+        <div className="sc-audience-grid">
+          {audiences.map((audience) => (
+            <article className="sc-card" key={audience.title}>
+              <h3>{audience.title}</h3>
+              <p>{audience.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="clean-faq clean-section" id="faq">
-        <div className="clean-faq-heading"><span className="clean-kicker">ВОПРОСЫ И ОТВЕТЫ</span><h2>Всё важное<br/>перед запуском</h2></div>
-        <div className="clean-faq-list">
-          {questions.map(([question, answer], index) => (
-            <article className={faqOpen === index ? "clean-faq-item is-open" : "clean-faq-item"} key={question}>
-              <button onClick={() => setFaqOpen(faqOpen === index ? null : index)} aria-expanded={faqOpen === index}>
-                <span>{question}</span><ChevronDown size={20}/>
+      <section className="sc-section sc-faq" id="faq">
+        <div className="sc-section-heading">
+          <h2>Частые вопросы</h2>
+          <p>Ответы на главные вопросы о платформе.</p>
+        </div>
+
+        <div className="sc-faq-list">
+          {questions.map((item, index) => (
+            <article className="sc-faq-item" key={item.question}>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveQuestion(
+                    activeQuestion === index ? null : index
+                  )
+                }
+                aria-expanded={activeQuestion === index}
+              >
+                <span>{item.question}</span>
+                <ChevronDown
+                  size={20}
+                  className={
+                    activeQuestion === index
+                      ? "sc-faq-chevron active"
+                      : "sc-faq-chevron"
+                  }
+                />
               </button>
-              {faqOpen === index && <p>{answer}</p>}
+
+              {activeQuestion === index && <p>{item.answer}</p>}
             </article>
           ))}
         </div>
       </section>
 
-      <section className="clean-cta">
-        <div><span className="clean-kicker">STALLCRUZ</span><h2>Создавайте контент<br/><span>проще и быстрее.</span></h2><p>Узнайте, когда откроется доступ к платформе.</p></div>
-        <Link href="/login" className="clean-button clean-button-light">Узнать о запуске <ArrowUpRight size={18}/></Link>
-      </section>
-
-      <footer className="clean-footer">
-        <Link href="/" className="clean-brand">STALLCRUZ<span>.</span></Link>
-        <div className="clean-footer-links"><a href="#platform">О платформе</a><a href="/privacy">Политика конфиденциальности</a><a href="/terms">Условия использования</a></div>
-        <span className="clean-copyright">© 2026 STALLCRUZ</span>
+      <footer className="sc-footer">
+        <Link href="/" className="sc-logo">
+          STALLCRUZ
+        </Link>
+        <span>© 2026 STALLCRUZ</span>
       </footer>
     </main>
   );
