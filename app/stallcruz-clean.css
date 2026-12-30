@@ -152,3 +152,71 @@
 .mono-audience-grid strong{font-size:12px}
 .mono-audience-grid p{font-size:15px}
 @media(max-width:700px){.mono-nav a{font-size:12px}.mono-hero-kicker,.mono-hero-meta,.mono-hero-bottom{font-size:11px}.mono-index{font-size:11px}.mono-tool-row p,.mono-process-row p,.mono-audience-grid p{font-size:14px}.mono-row-number,.mono-process-row>span{font-size:11px}}
+
+/* STALLCRUZ unified monochrome design system — final overrides */
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mono-page,.sc-auth-page{--sc-black:#101010;--sc-paper:#ededeb;--sc-line:#c7c7c3;--sc-muted:#454545;font-family:Manrope,Arial,sans-serif!important;color:var(--sc-black);background:var(--sc-paper)}
+.mono-page{width:100%;overflow:hidden}
+.mono-header,.mono-hero{width:min(1440px,calc(100% - 10.5%));margin-left:auto;margin-right:auto}
+.mono-header{height:76px;padding:0 24px;border:0;border-bottom:1px solid var(--sc-line)}
+.mono-brand{font-family:Manrope,Arial,sans-serif;font-size:25px;font-weight:800;letter-spacing:-.09em}
+.mono-nav{gap:clamp(22px,3vw,48px)}
+.mono-nav a,.mono-account{font-size:15px;font-weight:600;color:#171717!important}
+.mono-hero{min-height:660px;padding:34px 24px 0;border:0}
+.mono-hero-kicker,.mono-hero-meta,.mono-hero-bottom{font-size:14px;font-weight:600;color:#303030}
+.mono-hero h1{max-width:1180px;font-family:Manrope,Arial,sans-serif;font-size:clamp(52px,6.2vw,90px);font-weight:600;letter-spacing:-.075em;line-height:1.02}
+.mono-hero-meta{margin-top:22px}
+.mono-scanline{margin-top:32px}
+.mono-intro,.mono-tools,.mono-process,.mono-faq,.mono-final{width:min(1440px,100%);margin:0 auto;padding:clamp(76px,8vw,120px) 7.5%;border-top:1px solid var(--sc-line)}
+.mono-intro{grid-template-columns:.7fr 1.6fr .8fr;gap:clamp(24px,3vw,48px)}
+.mono-index{font-size:14px;font-weight:650;color:#333}
+.mono-intro h2,.mono-section-heading h2,.mono-final h2{font-family:Manrope,Arial,sans-serif;font-weight:600}
+.mono-intro h2 em,.mono-final h2 em{color:#555}
+.mono-intro p,.mono-section-heading>p{font-size:17px;line-height:1.7;color:#333}
+.mono-tools,.mono-process,.mono-faq{grid-template-columns:.8fr 1.2fr;gap:8%}
+.mono-section-heading h2{font-size:clamp(44px,5vw,70px)}
+.mono-tool-row{min-height:112px;grid-template-columns:48px 1fr 1.1fr 24px;gap:18px}
+.mono-row-number,.mono-process-row>span{font-size:14px;color:#333}
+.mono-tool-row h3{font-size:24px;font-weight:600}
+.mono-tool-row p,.mono-process-row p{font-size:16px;line-height:1.6;color:#333}
+.mono-process{background:#111;color:#f2f2f0;border-color:#333}
+.mono-process .mono-index,.mono-process .mono-section-heading>p{color:#c3c3c0}
+.mono-process-row{min-height:145px}
+.mono-process-row h3{font-size:25px;font-weight:600}
+.mono-process-row>span{color:#d0d0ce}
+.mono-process-row p{color:#c4c4c1}
+.mono-faq-list{border-color:#999}
+.mono-faq-item{border-bottom:1px solid #999}
+.mono-faq-item>button{width:100%;min-height:94px;padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:24px;border:0;background:transparent;color:#111;text-align:left;font-family:Manrope,Arial,sans-serif;font-size:21px;font-weight:650;cursor:pointer}
+.mono-faq-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #777;transition:transform .35s ease,background .35s ease,color .35s ease}
+.mono-faq-icon svg{transition:transform .35s ease}
+.mono-faq-icon.is-open{background:#111;color:#fff}
+.mono-faq-icon.is-open svg{transform:rotate(45deg)}
+.mono-faq-answer{height:0;opacity:0;overflow:hidden}
+.mono-faq-answer p{max-width:700px;margin:0;padding:0 58px 28px 0;font-size:17px;line-height:1.75;color:#333}
+.mono-final{min-height:440px;background:#dededb}
+.mono-final h2{font-size:clamp(48px,6.2vw,86px)}
+.mono-final>a.mono-button,.mono-hero-bottom>a.mono-button{min-height:58px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:26px;border:1px solid #111;background:#111;color:#fff!important;font-size:16px;font-weight:650;text-decoration:none;transition:background .25s,color .25s,transform .25s}
+.mono-final>a.mono-button:hover,.mono-hero-bottom>a.mono-button:hover{background:transparent;color:#111!important;transform:translateY(-2px)}
+.mono-final-mark{color:#c6c6c2;font-family:Manrope,Arial,sans-serif}
+.mono-footer{width:min(1440px,100%);min-height:100px;margin:auto;padding:24px 7.5%;gap:24px}
+.mono-footer>span,.mono-footer>a:last-child{font-size:14px;color:#333!important}
+.mono-footer .mono-brand{font-size:23px}
+.sc-auth-page{font-family:Manrope,Arial,sans-serif!important;background:#ededeb}
+.sc-auth-page .auth-brand{font-family:Manrope,Arial,sans-serif;font-size:25px;font-weight:800;letter-spacing:-.09em;color:#111}
+.sc-auth-page .auth-brand span,.sc-auth-page .auth-brand i{color:inherit}
+.sc-auth-page .auth-title-accent{-webkit-text-stroke:0!important;color:#111!important}
+.sc-auth-page .auth-aside-kicker span:first-child{display:none}
+.sc-auth-page .auth-panel-mark{border:1px solid #777;background:transparent;color:#111}
+.sc-auth-page .auth-panel-mark svg{display:none}
+.sc-auth-page .auth-panel-mark:after{content:"S-C";font-size:12px;font-weight:800;letter-spacing:-1px}
+.sc-auth-page .auth-panel-top{font-family:Manrope,Arial,sans-serif;font-size:14px}
+.sc-auth-page .auth-aside-kicker,.sc-auth-page .auth-aside-foot,.sc-auth-page .auth-main-footer,.sc-auth-page .auth-panel-overline,.sc-auth-page .auth-security{font-family:Manrope,Arial,sans-serif;font-size:14px;letter-spacing:0;color:#333}
+.sc-auth-page .auth-aside-copy,.sc-auth-page .auth-panel-heading p,.sc-auth-page .auth-closed-note p{font-size:17px;color:#333}
+.sc-auth-page .auth-field>span{font-family:Manrope,Arial,sans-serif;font-size:15px;color:#111}
+.sc-auth-page .auth-input-wrap input,.sc-auth-page .auth-input-wrap input::placeholder{font-family:Manrope,Arial,sans-serif;font-size:16px}
+.sc-auth-page .auth-submit{font-family:Manrope,Arial,sans-serif;font-size:16px;font-weight:650}
+.sc-auth-page .auth-submit,.sc-auth-page .auth-input-wrap,.sc-auth-page .auth-closed-note,.sc-auth-page .auth-mode-switch,.sc-auth-page .auth-switch-indicator,.sc-auth-page .auth-panel-mark{border-radius:0}
+@media(max-width:850px){.mono-header,.mono-hero{width:calc(100% - 36px)}.mono-header{padding:0 10px}.mono-nav{gap:14px}.mono-nav a,.mono-account{font-size:13px}.mono-intro,.mono-tools,.mono-process,.mono-faq,.mono-final{padding:76px 24px}.mono-intro{display:block}.mono-intro h2{margin:28px 0 18px}.mono-tools,.mono-process,.mono-faq{grid-template-columns:1fr;gap:36px}.mono-tool-row{grid-template-columns:34px 1fr 22px;gap:12px;padding:16px 0}.mono-tool-row h3{font-size:21px}.mono-tool-row p{grid-column:2;grid-row:2;margin:0;font-size:15px}.mono-faq-item>button{font-size:18px}.mono-faq-answer p{font-size:16px}.mono-footer{padding:22px 24px}}
+@media(max-width:520px){.mono-header{height:65px}.mono-nav{display:none}.mono-account{font-size:14px}.mono-hero{min-height:560px;padding:25px 12px 0}.mono-hero-kicker,.mono-hero-meta,.mono-hero-bottom{font-size:11px}.mono-hero h1{font-size:clamp(43px,11vw,60px)}.mono-scanline{height:165px}.mono-hero-bottom{gap:12px;flex-wrap:wrap;padding:14px 0}.mono-hero-bottom>a.mono-button{min-height:48px;font-size:13px}.mono-intro,.mono-tools,.mono-process,.mono-faq,.mono-final{padding:65px 20px}.mono-index{font-size:12px}.mono-section-heading h2{font-size:45px}.mono-footer{display:flex;flex-wrap:wrap}.mono-footer>span{font-size:12px}.sc-auth-page{padding:12px}.sc-auth-page .auth-aside,.sc-auth-page .auth-main{min-height:auto}.sc-auth-page .auth-aside-title{font-size:clamp(44px,11vw,62px)}}
