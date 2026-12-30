@@ -87,7 +87,7 @@ export default function Home() {
           </div>
           <div className="console-float"><span className="float-icon"><Play size={14} fill="currentColor"/></span><span><b>Идея в движении</b><small>SHORT-FORM / READY TO SHAPE</small></span><span className="float-arrow">↗</span></div>
         </div>
-        <div className="hero-footer"><span>INDEPENDENT CREATIVE PLATFORM</span><span>SCROLL TO DISCOVER ↓</span><span>55°45' N — DIGITAL SPACE</span></div>
+        <div className="hero-footer"><span>INDEPENDENT CREATIVE PLATFORM</span><span>SCROLL TO DISCOVER ↓</span><span>55°45&apos; N — DIGITAL SPACE</span></div>
       </section>
 
       <div className="marquee-wrap"><div className="marquee-track"><span>MAKE IDEAS MATTER</span><i>✳</i><span>CREATE WITH INTENT</span><i>✳</i><span>MAKE IDEAS MATTER</span><i>✳</i><span>CREATE WITH INTENT</span><i>✳</i></div></div>
