@@ -25,7 +25,7 @@ export default function LoginPage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Не удалось выполнить запрос.");
-      router.push("/");
+      router.push("/workspace");
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Ошибка соединения.");
