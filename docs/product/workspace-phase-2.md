@@ -11,8 +11,9 @@
 ## Database
 Apply migrations in order:
 1. `db/migrations/0001_initial.sql`
-2. `db/migrations/0002_auth_password.sql`
-3. `db/migrations/0003_brand_profiles.sql`
+2. `db/migrations/0002_add_password_hash.sql`
+3. `db/migrations/0002_auth_password.sql` (idempotent compatibility migration)
+4. `db/migrations/0003_brand_profiles.sql`
 
 The brand profile migration must be applied before using the profile settings endpoint.
 
