@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [mode, setMode] = useState<"login" | "register">("login");
+  const registrationEnabled = process.env.NEXT_PUBLIC_PUBLIC_REGISTRATION_ENABLED === "true";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -49,7 +50,7 @@ export default function LoginPage() {
         {error && <div className="auth-error" role="alert">{error}</div>}
         <button type="submit" disabled={busy}>{busy ? "Подожди..." : mode === "login" ? "Войти" : "Создать аккаунт"}</button>
       </form>
-      <div className="auth-switch">{mode === "login" ? "Впервые в STALLCRUZ?" : "Уже есть аккаунт?"} <button onClick={()=>{setMode(mode === "login" ? "register" : "login");setError("");}}>{mode === "login" ? "Создать аккаунт" : "Войти"}</button></div>
+      {registrationEnabled && <div className="auth-switch">{mode === "login" ? "Впервые в STALLCRUZ?" : "Уже есть аккаунт?"} <button onClick={()=>{setMode(mode === "login" ? "register" : "login");setError("");}}>{mode === "login" ? "Создать аккаунт" : "Войти"}</button></div>}
       <small className="auth-footnote">Демо-версия. Не используй пароль от других сервисов.</small>
     </section>
     <div className="auth-back"><Link href="/">← Вернуться на главную</Link></div>
