@@ -55,7 +55,7 @@ export default function LoginPage() {
     <main className="sc-auth-page" ref={panel}>
       <section className="auth-aside">
         <header className="auth-topbar">
-          <Link href="/" className="sc-brand auth-brand" aria-label="STALLCRUZ — главная">STALL<span>CRUZ</span><i>.</i></Link>
+          <Link href="/" className="sc-brand auth-brand" aria-label="STALLCRUZ — главная">S-C</Link>
           <Link href="/" className="auth-back-link"><ArrowLeft size={17}/> На главную</Link>
         </header>
         <div className="auth-aside-content">
@@ -64,7 +64,7 @@ export default function LoginPage() {
           <p className="auth-aside-copy">Все инструменты для создания контента — в одном месте. Продолжайте работу над своими идеями в STALLCRUZ.</p>
           <div className="auth-orbit-art" aria-hidden="true">
             <div className="auth-orbit-ring"><i/><i/><i/></div>
-            <div className="auth-orbit-core">S<span>.</span></div>
+            <div className="auth-orbit-core">S-C</div>
             <div className="auth-orbit-label auth-orbit-label-one">IDEA / CONTENT</div>
             <div className="auth-orbit-label auth-orbit-label-two">SC — WORKSPACE</div>
           </div>
