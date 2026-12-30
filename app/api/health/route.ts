@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function GET() {
-  return NextResponse.json({
-    status: "ok",
-    app: "NEXA AI",
-    mode: process.env.APP_ENV ?? "development",
-    integrations: { ai: false, payments: false },
-    databaseConfigured: Boolean(process.env.DATABASE_URL)
+  return NextResponse.json({ status: "ok", service: "stallcruz-web" }, {
+    headers: { "Cache-Control": "no-store" },
   });
 }
