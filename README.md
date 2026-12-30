@@ -16,7 +16,7 @@ Requires Node.js 20 and Docker.
 ```bash
 npm install
 cp .env.example .env.local
-docker compose up -d db redis
+docker compose up -d postgres redis
 npm run db:migrate
 npm run dev
 ```
