@@ -21,12 +21,12 @@ npm run db:migrate
 npm run dev
 ```
 
-Open http://localhost:3000. Sign in or create an account at `/login`; the creator workspace is at `/workspace`.
+Open http://localhost:3000. Sign in at `/login`; the creator workspace is at `/workspace`. Account creation is hidden and disabled by default.
 
 ## Database setup
 Apply migrations in filename order. Migration `0003_brand_profiles.sql` creates the per-user brand voice profile table. Set `DATABASE_URL` in `.env.local` to match your local PostgreSQL service.
 
-Registration is disabled by default. To enable it in a local development environment only, set `PUBLIC_REGISTRATION_ENABLED=true`. Do not enable public registration in production until rate limiting, email verification, abuse controls and privacy/legal requirements are in place.
+Registration is disabled by default. To enable it in a local development environment only, set both `PUBLIC_REGISTRATION_ENABLED=true` and `NEXT_PUBLIC_PUBLIC_REGISTRATION_ENABLED=true`. Do not enable public registration in production until rate limiting, email verification, abuse controls and privacy/legal requirements are in place.
 
 ## Deployment
 The app uses Next.js Node.js Route Handlers and PostgreSQL. Deploy it to a host that supports the Next.js server runtime; a static HTML export is not sufficient. Configure `DATABASE_URL`, `DATABASE_SSL`, `NEXT_PUBLIC_APP_URL` and the registration flag in the hosting provider's environment settings. Run database migrations as a controlled release step before opening the app to users.
