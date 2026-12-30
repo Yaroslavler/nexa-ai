@@ -115,7 +115,7 @@ export default function LoginPage() {
           {registrationEnabled && <p className="auth-bottom-switch">{mode === "login" ? "Впервые здесь?" : "Уже есть аккаунт?"} <button type="button" onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }}>{mode === "login" ? "Создать аккаунт" : "Войти"}</button></p>}
           <div className="auth-security"><LockKeyhole size={13}/> ТВОИ ДАННЫЕ ПЕРЕДАЮТСЯ ПО ЗАЩИЩЁННОМУ СОЕДИНЕНИЮ</div>
         </div>
-        <div className="auth-main-footer"><span>STALLCRUZ / ACCOUNT ACCESS</span><Link href="/">stallcruz.com <ArrowRight size={13}/></Link></div>
+        <div className="auth-main-footer"><span>STALLCRUZ / ACCOUNT ACCESS</span><Link href="/">На главную <ArrowRight size={13}/></Link></div>
       </section>
     </main>
   );
